@@ -27,6 +27,8 @@
 :root[data-theme="dark"] .prod.prod-mxnow { --ground: #1b0e0f; --ground2: #251315; --sheet: #34191c; --sheet-fg: #f6f1f1; --sheet-muted: #d6c2c4; --c-ink: #e8a1a7; --line: rgba(255,255,255,.13); }
 .prod-mxnow .pp-open-mark::after { background: linear-gradient(90deg, var(--mx-green) 0 33.33%, #d9d4cb 33.33% 66.66%, var(--c) 66.66% 100%); }
 .prod-mxnow .pp-open-mark img { height: 46px; width: auto; display: block; }
+/* The logo and headline start level with the right column, not at its foot (Nino, 2026-11-29). */
+.prod-mxnow .pp-open .wrap { align-items: start; }
 /* "For iPhone and Android", bigger, said three times on the page (Nino, 2026-11-27). */
 .prod-mxnow .mx-os { font-family: var(--body); font-weight: 600; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: #0b0f14; letter-spacing: 0; }
 .prod-mxnow .mx-os-c { margin: 10px 0 0; }
