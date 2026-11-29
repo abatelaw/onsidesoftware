@@ -36,11 +36,22 @@
 .prod-mxnow .pp-flow li:nth-child(1) { --f: var(--mx-green); --n: var(--mx-green); }
 .prod-mxnow .pp-flow li:nth-child(2) { --f: var(--mx-gold); --n: var(--mx-gold); }
 .prod-mxnow .pp-flow li:nth-child(3) { --f: var(--c); --n: var(--c); }
+/* The tour video and the screens, in one row that scrolls sideways: four at a time on a computer, swipe on a phone. */
 .mx-phones { padding-block: 8px 48px; }
-.mx-phones .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 60rem; }
-.mx-phones figure { margin: 0; }
-.mx-phones img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 18px 40px -14px rgba(16,24,40,.3); }
-.mx-phones figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted, #3d4552); text-align: center; }
+.mx-phones .wrap { max-width: 60rem; }
+.mx-strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 24px) / 4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 20px; }
+.mx-strip::-webkit-scrollbar { display: none; }
+.mx-strip figure { margin: 0; scroll-snap-align: start; position: relative; }
+.mx-strip img, .mx-strip video { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1174; object-fit: cover; border-radius: 22px; background: #111; box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 18px 40px -14px rgba(16,24,40,.3); }
+.mx-strip figcaption { margin-top: 12px; font-size: .95rem; color: var(--muted, #3d4552); text-align: center; }
+.mx-play { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 540 / 1174; display: grid; place-items: center; padding: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer; }
+.mx-play span { position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%); width: 68px; height: 68px; border-radius: 50%; background: var(--c); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.mx-play span::before { content: ""; margin-left: 6px; border-left: 22px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.mx-play:focus-visible span { outline: 3px solid #fff; outline-offset: 3px; }
+.mx-tour figcaption b { color: var(--c); }
+.mx-nav { display: flex; justify-content: center; gap: 12px; margin-top: 4px; }
+.mx-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(73,82,100,.3); background: transparent; color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.mx-nav button:disabled { opacity: .3; cursor: default; }
 .mx-feat { padding-block: 56px 32px; }
 .mx-feat .wrap { max-width: 60rem; }
 .mx-feat-l { margin: 0 0 24px; font-size: 1.15rem; color: #3d4552; max-width: 44rem; }
@@ -70,8 +81,8 @@
 @media (max-width: 760px) {
   .mx-tbl tbody th[scope="row"] { width: 40%; }
   .mx-tbl th, .mx-tbl td { padding-inline: 14px; }
-  .mx-phones .wrap { grid-template-columns: 1fr 1fr; }
-  .mx-phones figure:nth-child(3) { display: none; }
+  .mx-strip { grid-auto-columns: 62%; gap: 16px; }
+  .mx-nav { display: none; }
   .prod-mxnow .pp-flow { grid-template-columns: 1fr; }
   .mx-pass .card { grid-template-columns: 1fr; padding: 30px 22px; }
 }
@@ -106,9 +117,17 @@
 
 <section class="mx-phones" aria-label="MXNOW on a phone">
   <div class="wrap">
-    <figure><img src="/assets/apps/mxnow/home.jpg" width="540" height="1174" alt="MXNOW's home screen: conversations, listening and words, with the level and tú or usted chosen at the top." loading="lazy"><figcaption>Pick a scene and your level</figcaption></figure>
-    <figure><img src="/assets/apps/mxnow/conversation.jpg" width="540" height="1174" alt="A conversation in MXNOW: the partner answers in Spanish and suggests a more natural way to say the learner's line." loading="lazy"><figcaption>Talk, and hear how a Mexican would say it</figcaption></figure>
-    <figure><img src="/assets/apps/mxnow/listening.jpg" width="540" height="1174" alt="Oído mexicano: short stories recorded by native speakers from Mexico." loading="lazy"><figcaption>Train your ear on real voices</figcaption></figure>
+    <div class="mx-strip" id="mx-strip" tabindex="0" aria-label="The MXNOW tour and screens from the app">
+      <figure class="mx-tour"><video id="mx-tour" controls preload="none" playsinline width="886" height="1920" poster="/assets/video/mxnow-tour-poster.jpg"><source src="/assets/video/mxnow-tour.mp4" type="video/mp4"><track kind="captions" src="/assets/video/mxnow-tour.en.vtt" srclang="en" label="English"></video><button class="mx-play" type="button" hidden aria-label="Play the MXNOW tour, about one minute, with sound"><span></span></button><figcaption><b>Take the 1-minute tour</b></figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/home.jpg" width="540" height="1174" alt="MXNOW's home screen: conversations, listening and words, with the level and tú or usted chosen at the top." loading="lazy"><figcaption>Pick your level</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/scenes.jpg" width="540" height="1174" alt="De viaje: scenes for travelers, from a café in Mexico City to a restaurant in Oaxaca and a hotel in San Miguel de Allende." loading="lazy"><figcaption>Scenes all over Mexico</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/lesson.jpg" width="540" height="1174" alt="A lesson's briefing: the situation, your goals and key phrases, before you start talking." loading="lazy"><figcaption>Know your goals, then start talking</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/conversation.jpg" width="540" height="1174" alt="A conversation in MXNOW: the partner answers in Spanish and suggests a more natural way to say the learner's line." loading="lazy"><figcaption>Talk, and hear how a Mexican would say it</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/listening.jpg" width="540" height="1174" alt="Oído mexicano: listening practice recorded by native speakers from Mexico." loading="lazy"><figcaption>Train your ear on real voices</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/que-oiste.jpg" width="540" height="1174" alt="¿Qué oíste?: hear a sentence spoken by Marta from Mexico City and pick what the phrase means." loading="lazy"><figcaption>Catch phrases at real speed</figcaption></figure>
+      <figure><img src="/assets/apps/mxnow/words.jpg" width="540" height="1174" alt="Ya me la sé: 1,000 everyday words, verbs first, each with an example sentence." loading="lazy"><figcaption>1,000 everyday words, most-used first</figcaption></figure>
+    </div>
+    <div class="mx-nav"><button type="button" aria-label="Back" disabled>&lsaquo;</button><button type="button" aria-label="More screens">&rsaquo;</button></div>
   </div>
 </section>
 
@@ -217,6 +236,7 @@
   </div>
 </footer>
 <link rel="stylesheet" href="/assets/help.css">
+<script src="/assets/apps/mxnow-gallery.js" defer></script>
 <script src="/assets/help.js" defer></script>
 </body>
 </html>
