@@ -30,8 +30,14 @@
 /* The logo and headline start level with the right column, not at its foot (Nino, 2026-11-29). */
 .prod-mxnow .pp-open .wrap { align-items: start; }
 /* "For iPhone and Android", bigger, said three times on the page (Nino, 2026-11-27). */
-.prod-mxnow .mx-os { font-family: var(--body); font-weight: 600; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: #0b0f14; letter-spacing: 0; }
+.prod-mxnow .mx-os { font-family: var(--body); font-weight: 600; font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--fg); letter-spacing: 0; }
+.prod-mxnow .pp-open .mx-os { color: #0b0f14; }   /* the opening band stays light in dark mode */
 .prod-mxnow .mx-os-c { margin: 10px 0 0; }
+/* Plans: "For iPhone and Android" under the heading, not adrift in the middle of the row, and each card's tag on
+   its own line beside the name so a long one never runs into it (tester report #11, 2026-11-29). */
+.prod-mxnow .pp-price-h { grid-template-columns: 1fr; gap: 0; align-items: start; }
+.prod-mxnow .pp-card-h { flex-wrap: wrap; gap: 10px 14px; }
+.prod-mxnow .pp-card .pp-tag { position: static; }
 .prod-mxnow .pp-closer .mx-os { color: inherit; }
 .prod-mxnow .mx-best { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--c); }
 .prod-mxnow .pp-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -232,7 +238,7 @@
       <div><p class="fname">OnSide Software</p><p style="margin:0">Phoenix, Arizona.</p></div>
       <div><h4>Phone apps</h4><ul><li><a href="/apps/">All phone apps</a></li><li><a href="/apps/mxnow/">MXNOW</a></li></ul></div>
       <div><h4>MXNOW</h4><ul><li><a href="/mxnow/">Support</a></li><li><a href="/mxnow/privacy/">Privacy</a></li><li><a href="/mxnow/terms/">Terms</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="mailto:support@onsidesoftware.com">Support</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="/#support">Support</a></li></ul></div>
     </div>
     <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. MXNOW is made by OnSide Software, Inc. Apple, iPhone and App Store are trademarks of Apple Inc.; Android and Google Play are trademarks of Google LLC. Screens shown are from the app.</p>
   </div>

@@ -50,6 +50,10 @@
 .pp-btn { background: #fff; color: var(--c-deep); font-weight: 500; padding: 18px 28px; box-shadow: 0 12px 24px -12px rgba(4,40,36,.75); flex: none; }
 .pp-btn:focus-visible { outline-color: #fff; }
 .pp-btn-c { background: var(--c); color: #fff; font-weight: 500; padding: 16px 26px; box-shadow: 0 10px 20px -12px rgba(4,40,36,.6); }
+/* Download buttons (assets/download.js): live buttons in the product's colour with a download arrow, not a grey outline a visitor reads as switched off */
+.pp-btn-dl { background: #fff; color: var(--c-ink, var(--c)); border-color: var(--c); font-weight: 500; padding: 16px 24px; }
+.pp-btn-dl::before { content: "\2193"; font-weight: 700; }
+.pp-btn-dl:hover { background: color-mix(in srgb, var(--c) 9%, #fff); }
 .top .btn-primary.pp-top { background: var(--pp-top, #0e6b62); }
 /* The founder's rule: wherever the name appears in text, "Time" is green (light teal on dark grounds; the text color on full teal). */
 .prod { --tm: var(--c); }
@@ -528,6 +532,7 @@
 
 /* ---- price: an offer set inside a card; OnTrial's editions ---- */
 .pp-card.s2 > .pp-amt, .pp-card.s2 > .btn { grid-row: 2; }
+@media (max-width: 640px) { .pp-card.s2 > .pp-amt, .pp-card.s2 > .btn { grid-row: auto; } }   /* one column on a phone: the button goes below the price, not on top of it */
 .pp-offer { margin: 8px 0 10px; padding: 14px 16px 15px; border-radius: 14px; background: color-mix(in srgb, var(--c) 10%, transparent); }
 .pp-offer b { display: block; margin-bottom: 5px; font-family: var(--mono); font-weight: 400; font-size: var(--t-label); letter-spacing: .13em; text-transform: uppercase; color: var(--c-ink); }
 .pp-slim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }

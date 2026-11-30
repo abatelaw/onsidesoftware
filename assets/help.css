@@ -12,8 +12,10 @@
 .hp-assistant { justify-self: start; background: var(--band); }
 .hp-wait { color: var(--muted); font-style: italic; }
 .hp-form { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--rule); }
-.hp-form textarea { flex: 1; font: inherit; font-size: 0.95rem; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field, #f6f8fb); color: var(--fg); resize: none; }
+.hp-form textarea { flex: 1; font: inherit; font-size: 0.95rem; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field, var(--bg)); color: var(--fg); resize: none; }
 .hp-form button { font: inherit; font-weight: 500; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--ink-band); color: var(--on-ink); cursor: pointer; }
 .hp-form button:disabled { opacity: .5; cursor: default; }
 .hp-pick { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
-.hp-pick select { flex: 1; font: inherit; font-size: 0.95rem; color: var(--fg); padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field, #f6f8fb); }
+.hp-pick select { flex: 1; font: inherit; font-size: 0.95rem; color: var(--fg); padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field, var(--bg)); }
+/* the product list's options: Windows draws them in its own pop-up, so give them the panel's colours too */
+.hp-pick option { background: var(--bg); color: var(--fg); }
