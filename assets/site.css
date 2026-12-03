@@ -40,6 +40,7 @@ main { padding-block: 36px 56px; }
 .doc h2 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; margin: 36px 0 10px; text-wrap: balance; }
 .doc p { margin: 0 0 12px; max-width: 40rem; }
 .doc p.item { padding-left: 1.6rem; text-indent: -1.6rem; }
+.doc p.item.subitem { padding-left: 3.2rem; }
 .doc strong { font-weight: 500; }
 .doc .caps { font-size: 0.95rem; letter-spacing: 0.01em; }
 .toc { border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; margin: 0 0 28px; }
