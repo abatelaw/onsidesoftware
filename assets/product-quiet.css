@@ -201,3 +201,7 @@
 .pp-closer-b { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .quiet .pp-closer-b .btn-ghost { color: var(--c-ink); border-color: var(--c); }
 @media (max-width: 640px) { .pp-closer-b { flex: 1 1 100%; } }
+
+/* OnTime: more room between the phone-app and plugin cards and "Watch a working day…" (founder, 2026-12-09) */
+.quiet.prod-ontime .pp-tour.wide h2 { margin-top: 80px; }
+@media (max-width: 640px) { .quiet.prod-ontime .pp-tour.wide h2 { margin-top: 52px; } }
