@@ -187,3 +187,12 @@
 /* the video tour itself (2026-12-09): the 16:9 frame holds the video, with its own controls; no autoplay */
 .quiet .pp-video.pic { padding: 0; aspect-ratio: 16 / 9; background: #000; }
 .quiet .pp-video.pic video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+/* OnTime's opening (founder, 2026-12-09): the name and the heading at the top, not the bottom; the buttons under the
+   heading; the sentence beside them, level with the heading */
+.quiet.prod-ontime .pp-open { padding-block: 36px 40px; }
+.quiet.prod-ontime .pp-open .wrap { align-items: start; }
+.quiet.prod-ontime .pp-open-mark { margin-bottom: 30px; }
+@media (min-width: 961px) { .quiet.prod-ontime .pp-open-r { padding-top: calc(38px + 10px + 5px + 30px); } }
+.quiet.prod-ontime .pp-open-cta { gap: 10px 12px; }
+.quiet.prod-ontime .pp-open-cta .btn { padding-inline: 20px; }
