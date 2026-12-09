@@ -205,3 +205,8 @@
 /* OnTime: more room between the phone-app and plugin cards and "Watch a working day…" (founder, 2026-12-09) */
 .quiet.prod-ontime .pp-tour.wide h2 { margin-top: 80px; }
 @media (max-width: 640px) { .quiet.prod-ontime .pp-tour.wide h2 { margin-top: 52px; } }
+
+/* OnTime: a smaller video player, centered with its heading and caption (founder, 2026-12-09: "too large") */
+.quiet.prod-ontime .pp-tour.wide .pp-tour-v { width: 100%; max-width: 820px; justify-self: center; }
+.quiet.prod-ontime .pp-tour.wide h2 { text-align: center; }
+.quiet.prod-ontime .pp-tour.wide .pp-kicker { text-align: center; }
