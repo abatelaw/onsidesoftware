@@ -188,25 +188,28 @@
 .quiet .pp-video.pic { padding: 0; aspect-ratio: 16 / 9; background: #000; }
 .quiet .pp-video.pic video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
 
-/* OnTime's opening (founder, 2026-12-09): the name and the heading at the top, not the bottom; the buttons under the
+/* The opening on OnTime, OnTrac and OnFile (founder, 2026-12-09): the name and the heading at the top, not the bottom; the buttons under the
    heading; the sentence beside them, its last line on Order Now's baseline */
-.quiet.prod-ontime .pp-open { padding-block: 36px 40px; }
-.quiet.prod-ontime .pp-open .wrap { align-items: start; }
-.quiet.prod-ontime .pp-open-mark { margin-bottom: 30px; }
-@media (min-width: 961px) { .quiet.prod-ontime .pp-open-r { align-self: end; } .quiet.prod-ontime .pp-open-l { margin-bottom: 18px; } }   /* the sentence ends level with Order Now (founder) */
-.quiet.prod-ontime .pp-open-cta { gap: 10px 12px; }
-.quiet.prod-ontime .pp-open-cta .btn { padding-inline: 20px; }
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open { padding-block: 36px 40px; }
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open .wrap { align-items: start; }
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open-mark { margin-bottom: 30px; }
+@media (min-width: 961px) { .quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open-r { align-self: end; } .quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open-l { margin-bottom: 18px; } }   /* the sentence ends level with Order Now (founder) */
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open-cta { gap: 10px 12px; }
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-open-cta .btn { padding-inline: 20px; }
 
 /* OnTime's closer: two buttons to the right of "Time to dump the Timer!" (founder, 2026-12-09) */
 .pp-closer-b { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .quiet .pp-closer-b .btn-ghost { color: var(--c-ink); border-color: var(--c); }
 @media (max-width: 640px) { .pp-closer-b { flex: 1 1 100%; } }
 
-/* OnTime: more room between the phone-app and plugin cards and "Watch a working day…" (founder, 2026-12-09) */
-.quiet.prod-ontime .pp-tour.wide h2 { margin-top: 80px; }
-@media (max-width: 640px) { .quiet.prod-ontime .pp-tour.wide h2 { margin-top: 52px; } }
+/* OnTime, OnTrac, OnFile: more room between the phone-app and plugin cards and "Watch a working day…" (founder, 2026-12-09) */
+.quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-tour.wide h2 { margin-top: 80px; }
+@media (max-width: 640px) { .quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-tour.wide h2 { margin-top: 52px; } }
 
 /* OnTime: a smaller video player, centered with its heading and caption (founder, 2026-12-09: "too large") */
 .quiet.prod-ontime .pp-tour.wide .pp-tour-v { width: 100%; max-width: 820px; justify-self: center; }
 .quiet.prod-ontime .pp-tour.wide h2 { text-align: center; }
 .quiet.prod-ontime .pp-tour.wide .pp-kicker { text-align: center; }
+
+/* OnTrac and OnFile: the wider left column, as on OnTime, so Order Now and both download buttons fit on one row */
+@media (min-width: 961px) { .quiet:is(.prod-ontrac, .prod-onfile) .pp-open .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
