@@ -215,3 +215,8 @@
 
 /* OnTrac and OnFile: the wider left column, as on OnTime, so Order Now and both download buttons fit on one row */
 @media (min-width: 961px) { .quiet:is(.prod-ontrac, .prod-onfile) .pp-open .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+
+/* OnFile: the video player the same size as OnTime's, centered with its heading and caption (founder, 2026-12-09) */
+.quiet.prod-onfile .pp-tour.wide .pp-tour-v { width: 100%; max-width: 820px; justify-self: center; }
+.quiet.prod-onfile .pp-tour.wide h2 { text-align: center; }
+.quiet.prod-onfile .pp-tour.wide .pp-kicker { text-align: center; }
