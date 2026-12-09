@@ -196,3 +196,8 @@
 @media (min-width: 961px) { .quiet.prod-ontime .pp-open-r { align-self: end; } .quiet.prod-ontime .pp-open-l { margin-bottom: 18px; } }   /* the sentence ends level with Order Now (founder) */
 .quiet.prod-ontime .pp-open-cta { gap: 10px 12px; }
 .quiet.prod-ontime .pp-open-cta .btn { padding-inline: 20px; }
+
+/* OnTime's closer: two buttons to the right of "Time to dump the Timer!" (founder, 2026-12-09) */
+.pp-closer-b { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.quiet .pp-closer-b .btn-ghost { color: var(--c-ink); border-color: var(--c); }
+@media (max-width: 640px) { .pp-closer-b { flex: 1 1 100%; } }
