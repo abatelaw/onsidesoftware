@@ -201,6 +201,8 @@
 .pp-closer-b { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .quiet .pp-closer-b .btn-ghost { color: var(--c-ink); border-color: var(--c); }
 @media (max-width: 640px) { .pp-closer-b { flex: 1 1 100%; } }
+/* the buttons stay to the right of the closing line on wider screens; a long line wraps instead (OnFile, founder 2026-12-09) */
+@media (min-width: 641px) { .pp-closer .wrap:has(.pp-closer-b) { flex-wrap: nowrap; } .pp-closer .wrap:has(.pp-closer-b) h2 { flex: 1 1 auto; min-width: 0; } .pp-closer-b { flex: none; } }
 
 /* OnTime, OnTrac, OnFile: more room between the phone-app and plugin cards and "Watch a working day…" (founder, 2026-12-09) */
 .quiet:is(.prod-ontime, .prod-ontrac, .prod-onfile) .pp-tour.wide h2 { margin-top: 80px; }
