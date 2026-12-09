@@ -86,6 +86,15 @@
 .mx-free { margin: 18px auto 0; max-width: 52rem; text-align: center; color: var(--muted, #3d4552); }
 .mx-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 26px 0 0; }
 .mx-links a { font-weight: 500; }
+/* The official App Store and Google Play badges, the same height (Nino, 2026-12-09). Google's file carries its own
+   clear space (41 of 250 px on each side), so its image is drawn larger and pulled in by that much. */
+.mx-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 0; }
+.mx-stores a { display: block; line-height: 0; border-radius: 9px; }
+.mx-stores .as { height: 54px; width: auto; }
+.mx-stores .gp { height: 80.4px; width: auto; margin: -13.2px; }
+.pp-price .mx-stores { justify-content: center; margin: 26px 0 4px; }
+.mx-closer-r { display: grid; gap: 14px; justify-items: start; }
+.mx-closer-r .mx-os-c { margin: 0; }
 @media (max-width: 760px) {
   .mx-tbl tbody th[scope="row"] { width: 40%; }
   .mx-tbl th, .mx-tbl td { padding-inline: 14px; }
@@ -93,6 +102,12 @@
   .mx-nav { display: none; }
   .prod-mxnow .pp-flow { grid-template-columns: 1fr; }
   .mx-pass .card { grid-template-columns: 1fr; padding: 30px 22px; }
+}
+/* On a phone the two badges stay side by side, a little smaller (Apple asks for at least 40 px). */
+@media (max-width: 440px) {
+  .mx-stores { gap: 12px 14px; }
+  .mx-stores .as { height: 46px; }
+  .mx-stores .gp { height: 68.5px; margin: -11.25px; }
 }
 </style>
 </head>
@@ -217,6 +232,7 @@
       </article>
     </div>
     <p class="mx-free">En el caf&eacute; and En el restaurante are free, and so are O&iacute;do mexicano, the word lists and the drills.</p>
+    <p class="mx-stores"><a href="https://apps.apple.com/app/id6837668727"><img class="as" src="/assets/apps/badges/app-store.svg" width="135" height="40" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.mxnow"><img class="gp" src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></p>
     <p class="pp-edfine">Prices in U.S. dollars. You buy through the App Store or Google Play, and the store charges you. On Android, Google Play sells the Travel Pass as one calendar month.</p>
     <p class="mx-links"><a href="/mxnow/">Support</a><a href="/mxnow/privacy/">Privacy Policy</a><a href="/mxnow/terms/">Terms of Use</a></p>
   </div>
@@ -225,7 +241,10 @@
 <section class="pp-closer" aria-labelledby="h-closer">
   <div class="wrap">
     <h2 id="h-closer">Say it out loud before you need it.</h2>
-    <p class="mx-os mx-os-c">For iPhone and Android</p>
+    <div class="mx-closer-r">
+      <p class="mx-os mx-os-c">For iPhone and Android</p>
+      <p class="mx-stores"><a href="https://apps.apple.com/app/id6837668727"><img class="as" src="/assets/apps/badges/app-store.svg" width="135" height="40" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.mxnow"><img class="gp" src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+    </div>
   </div>
 </section>
 
@@ -240,7 +259,7 @@
       <div><h4>MXNOW</h4><ul><li><a href="/mxnow/">Support</a></li><li><a href="/mxnow/privacy/">Privacy</a></li><li><a href="/mxnow/terms/">Terms</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="/#support">Support</a></li></ul></div>
     </div>
-    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. MXNOW is made by OnSide Software, Inc. Apple, iPhone and App Store are trademarks of Apple Inc.; Android and Google Play are trademarks of Google LLC. Screens shown are from the app.</p>
+    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. MXNOW is made by OnSide Software, Inc. Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc.; Android, Google Play and the Google Play logo are trademarks of Google LLC. Screens shown are from the app.</p>
   </div>
 </footer>
 <link rel="stylesheet" href="/assets/help.css?v=41f61d0d53">
