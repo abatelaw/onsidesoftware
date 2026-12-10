@@ -76,4 +76,7 @@
   var btn = el("button", "hp-open", "Help"); btn.type = "button"; btn.setAttribute("aria-haspopup", "dialog");
   btn.addEventListener("click", function () { if (!panel) build(); panel.hidden = false; input.focus(); });
   document.body.appendChild(btn);
+  // A link ending in #help opens the panel at once: the apps' Get help
+  // links here (the founder, 2026-12-10).
+  if (location.hash === "#help") btn.click();
 })();
