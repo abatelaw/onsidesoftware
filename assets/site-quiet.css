@@ -1,5 +1,5 @@
 /* The toned-down look for the home page, News and the 404 page (they share one set of styles), and a light touch
-   on the document pages (Terms, Privacy, Verify, Manual), which were plain already.
+   on the document pages (Terms, Privacy, Verify), which were plain already.
    White ground, ink type, thin rules. Each product's color is kept for small things: a rule, a label, a link.
    No gradients, no shadows, no tinted cards, no pills, nothing that lifts or tilts. */
 .quiet-page { --r: 6px; --line: #dcdfe5; --band2: #f5f6f8; }

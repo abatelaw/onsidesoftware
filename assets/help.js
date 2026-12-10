@@ -25,7 +25,7 @@
     if (/^\/ontime\//.test(p)) return "ontime";
     if (/^\/ontrac\//.test(p)) return "ontrac";
     if (/^\/onfile\//.test(p)) return "onfile";
-    if (/^\/(ontrial|manual)\//.test(p)) return "ontrial";
+    if (/^\/ontrial\//.test(p)) return "ontrial";
     if (/^\/(apps\/mxnow|mxnow)\//.test(p)) return "mxnow";
     return "";
   }
