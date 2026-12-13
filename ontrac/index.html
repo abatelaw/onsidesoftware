@@ -14,18 +14,50 @@
 <meta property="og:site_name" content="OnSide Software">
 <meta property="og:url" content="https://www.onsidesoftware.com/ontrac/">
 <meta property="og:title" content="OnTrac: OnTrac has your back | OnSide Software">
-<meta property="og:description" content="Tracks discovery, versions your drafts and keeps your matter folders in order. For Mac and Windows.">
+<meta property="og:description" content="Your case&rsquo;s discovery and the proof of every claim in one place, with your drafts and folders kept in order. For Mac and Windows.">
 <meta property="og:image" content="https://www.onsidesoftware.com/assets/share/onside-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OnSide Software logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.onsidesoftware.com/assets/share/onside-share.png">
-<meta name="description" content="OnTrac ties the proof to each element of every claim, tracks what the other side still owes, saves a numbered version of your draft with one keystroke, and keeps your matter folders in order.">
+<meta name="description" content="OnTrac keeps your case&rsquo;s discovery and disclosure, its claims and the proof of each element in one place, so you see what is proven, what is missing, what the other side still owes and what came in late. Three programs in one app, for Mac and Windows.">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/product-base.css?v=d0f34e413c">
 <link rel="stylesheet" href="/assets/product.css?v=93a816d1ba">
 <link rel="stylesheet" href="/assets/product-quiet.css?v=d8085cd9c8">
+<style>
+/* OnTrac page only: the drawn OnTrialtracker windows (illustrations with fictional names). Status in OnTrac's rust and brick red only. */
+.prod-ontrac .tw { font-size: 13px; }
+.prod-ontrac .tw .win-body { padding: 14px 16px 12px; text-align: left; }
+.tw-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 2px; }
+.tw-h b { font-size: 16px; font-weight: 600; }
+.tw-h span, .tw-sub { color: #56616b; font-size: 12px; }
+.tw-sub { margin: 0 0 10px; }
+.tw-st { margin: 0 0 10px; font-weight: 600; font-size: 14px; }
+.tw-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.tw-g div { border: 1px solid #e3e7ec; border-top: 3px solid var(--rust); border-radius: 6px; padding: 8px 9px 7px; }
+.tw-g b { display: block; font-weight: 500; font-size: 12.5px; line-height: 1.25; }
+.tw-g em { display: block; margin-top: 5px; font-style: normal; font-weight: 600; font-size: 12px; }
+.tw-g small { display: block; color: #56616b; font-size: 11.5px; line-height: 1.3; }
+.tw-ok { color: #3d4552; } .tw-mid { color: #8a4f17; } .tw-bad { color: #a3423a; }
+.tw-n { margin: 0; padding: 0; list-style: none; border: 1px solid #e3e7ec; border-radius: 6px; }
+.tw-n li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 8px; padding: 7px 10px; border-top: 1px solid #eef0f3; line-height: 1.35; }
+.tw-n li:first-child { border-top: 0; }
+.tw-n i { font-style: normal; font-weight: 600; font-size: 12px; }
+.tw-el { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #eef0f3; }
+.tw-el:first-of-type { border-top: 0; }
+.tw-el b { font-weight: 600; }
+.tw-el span { color: #3d4552; }
+.tw-el em { font-style: normal; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; padding: 3px 7px; border-radius: 4px; background: #f5e3d2; color: #7a4614; }
+.tw-el em.gap { background: #a3423a; color: #fff; }
+@media (max-width: 640px) {
+  .tw-g { grid-template-columns: 1fr; }
+  .tw-n li { grid-template-columns: 1fr; gap: 2px; }
+  .tw-el { grid-template-columns: minmax(0, 1fr) auto; }
+  .tw-el span { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
 </head>
 <body class="quiet-page">
 <header class="top">
@@ -39,7 +71,7 @@
 
 <main class="prod prod-ontrac quiet">
 
-<!-- THE OPENING: the name and what it does, on white -->
+<!-- THE OPENING: the name and what it does, on white (rewritten 2026-12-13 from the User Manual and the Dec 13 quick start script; OnTrialtracker the star) -->
 <section class="pp-open" aria-labelledby="h-open">
   <div class="wrap">
     <div>
@@ -48,54 +80,74 @@
       <p class="pp-open-cta" data-download="ontrac"><a class="btn pp-btn-c" href="/order/">Order Now</a><span class="pp-open-os">Mac and Windows</span></p>
     </div>
     <div class="pp-open-r">
-      <p class="pp-open-l">On<span class="nm-c">Trac</span> ties the proof to each element of every claim, tracks what the other side still owes, saves a numbered version of your draft with one keystroke, and keeps your matter folders in order.</p>
+      <p class="pp-open-l">On<span class="nm-c">Trac</span> keeps your case&rsquo;s discovery, its claims and the proof of each element in one place. You see what is proven and what is missing, what the other side still owes and what came in late, without digging through the file. Three programs in one app, beside Word and Excel.</p>
     </div>
   </div>
 </section>
 <div class="ribbon pp-ribbon" aria-hidden="true"></div>
 
-<!-- THE LEAD, on full rust: three questions, three answers -->
-<section class="pp-hero" aria-label="Can we prove causation? Which draft is newest? Where&rsquo;s that file?">
+<!-- 1. THE LEAD: where the case stands, with a drawing of OnTrialtracker's Dashboard -->
+<section class="pp-hero" aria-labelledby="h-lead">
   <div class="wrap">
-    <div class="pp-lead-b">
-      <ul class="pp-qa">
-        <li><b>Can we prove causation?</b><svg width="46" height="14" viewBox="0 0 46 14" fill="none" aria-hidden="true"><path d="M1 7h43M38.5 1.5 44 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Causation &middot; 3 exhibits, 2 witnesses</span></li>
-        <li><b>Which draft is newest?</b><svg width="46" height="14" viewBox="0 0 46 14" fill="none" aria-hidden="true"><path d="M1 7h43M38.5 1.5 44 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Demand Letter (dv04).docx</span></li>
-        <li><b>Where&rsquo;s that file?</b><svg width="46" height="14" viewBox="0 0 46 14" fill="none" aria-hidden="true"><path d="M1 7h43M38.5 1.5 44 7l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Harper v. Brightwater Homes &rsaquo; 03. Discovery</span></li>
-      </ul>
+    <div class="pp-lead-b pp-lead2">
+      <div>
+        <h2 id="h-lead">Know where your case stands, at any moment</h2>
+        <p class="pp-lead-l">OnTrialtracker opens on the Dashboard: the discovery you owe, the discovery owed to you and your proof, each marked healthy or not, and every item that needs you, one click from its row.</p>
+      </div>
+      <figure class="pp-shot" role="img" aria-label="A drawing of OnTrialtracker&rsquo;s Dashboard for an invented case: three health graphs and the items that need you">
+        <div class="win tw" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><b>On<span class="nm-c">Trac</span> &mdash; OnTrialtracker</b></div>
+          <div class="win-body">
+            <p class="tw-h"><b>Dashboard</b><span>Harper v. Brightwater Homes</span></p>
+            <p class="tw-st">5 items need you; 2 are blocked.</p>
+            <div class="tw-g">
+              <div><b>Discovery we owe</b><em class="tw-ok">&#9679; Healthy</em><small>all 14 answered</small></div>
+              <div><b>Discovery owed to us</b><em class="tw-mid">&#9650; Getting unhealthy</em><small>3 of 19 outstanding</small></div>
+              <div><b>Our proof</b><em class="tw-bad">&#9632; Unhealthy</em><small>2 of 7 elements with no proof</small></div>
+            </div>
+            <ul class="tw-n">
+              <li><i class="tw-bad">&#9632; Blocked</i><span>Negligence: Causation has no proof linked.</span></li>
+              <li><i class="tw-mid">&#9651; Needs attention</i><span>Their Second RFPs (3 requests): no response, 41 days late.</span></li>
+              <li><i class="tw-mid">&#9651; Needs attention</i><span>Their interrogatory answers: the verification is not signed.</span></li>
+              <li><i class="tw-bad">&#9632; Blocked</i><span>Our interrogatories: over the limit by 2.</span></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
     </div>
   </div>
-  <div class="pp-strip" aria-hidden="true"><i>dv01</i><i>dv02</i><i>dv03</i><i class="on">dv04 &middot; current</i><i>fv01 when final</i></div>
+  <div class="pp-strip long" aria-hidden="true"><i class="on">Dashboard</i><i>Chronology</i><i>Claims</i><i>Elements</i><i>RFPs</i><i>Interrogatories</i><i>RFAs</i><i>Responses</i><i>Disclosures</i><i>Productions</i><i>Depositions</i><i>Disputes</i></div>
 </section>
 
-<!-- HOW IT WORKS: one flag per step -->
+<!-- 2. HOW IT WORKS: OnTrialtracker, four steps, one per flag -->
 <section class="pp-how" id="how" aria-labelledby="h-how">
   <div class="wrap">
     <h2 class="pp-h" id="h-how">How On<span class="nm-c">Trac</span> works</h2>
-    <ol class="pp-flow n3">
-      <li><b>It ties the proof to each claim and tracks discovery</b><span>OnTrialtracker shows what proves each element, which responses came late and which were never answered.</span></li>
-      <li><b>It saves a numbered version with one keystroke</b><span>DocTracker keeps every earlier version of your Word or Excel draft, and you can restore any of them.</span></li>
-      <li><b>It keeps your matter folders in order</b><span>FileTracker opens Save As in the folder you are working in and puts each PDF beside its document.</span></li>
+    <ol class="pp-flow">
+      <li><b>It keeps the whole case in one place</b><span>Every request, response, disclosure, document production, deposition and dispute, for each side, with the case&rsquo;s chronology. On<span class="nm-c">Trac</span> reads the papers served in your matters and fills in what each one is. You or your paralegal pick from choices instead of typing.</span></li>
+      <li><b>It ties the proof to each element</b><span>Each claim and defense lists its elements. Tick what proves each one and rate its strength. An element with nothing behind it says so.</span></li>
+      <li><b>It shows what is late and what is still outstanding</b><span>Responses that came in late, requests never answered, unsigned interrogatory verifications, and each side&rsquo;s requests against the applicable limits.</span></li>
+      <li><b>Its reports come from the same record</b><span>A Snapshot of where the case stands, a Timeline, or the whole case in Excel, never rebuilt by hand. If you use OnTrial trial notebooks, it fills one from the case.</span></li>
     </ol>
   </div>
 </section>
 
-<!-- THE THREE "NO" LINES: the buyer's first objection, answered -->
+<!-- 3. THE THREE "NO" LINES: the buyer's first objection, answered -->
 <section class="pp-vow long" id="promise" aria-labelledby="h-vow">
   <div class="wrap">
     <h2 id="h-vow">
-      <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="2.2" opacity=".72"><rect x="15" y="15" width="18" height="18" rx="3"/><path d="M21 21h6v6h-6zM20 15v-5M28 15v-5M20 38v-5M28 38v-5M15 20h-5M15 28h-5M38 20h-5M38 28h-5"/></g><path d="M11 39 37 9" stroke="#3a414e" stroke-width="7"/><path d="M11 39 37 9" stroke-width="2.6"/></svg>AI on your computer</span>
+      <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="2.2" opacity=".72"><rect x="15" y="15" width="18" height="18" rx="3"/><path d="M21 21h6v6h-6zM20 15v-5M28 15v-5M20 38v-5M28 38v-5M15 20h-5M15 28h-5M38 20h-5M38 28h-5"/></g><path d="M11 39 37 9" stroke="#3a414e" stroke-width="7"/><path d="M11 39 37 9" stroke-width="2.6"/></svg>No cloud AI</span>
       <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="2.2" opacity=".72"><path d="M16 34h17a6.5 6.5 0 0 0 1-12.9A9.5 9.5 0 0 0 15.8 23 5.6 5.6 0 0 0 16 34z"/><path d="M24 31v-8M20.5 26l3.5-3.5 3.5 3.5"/></g><path d="M11 39 37 9" stroke="#3a414e" stroke-width="7"/><path d="M11 39 37 9" stroke-width="2.6"/></svg>No uploads</span>
       <span><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="2.2" opacity=".72"><path d="M13 16h22M20 16v-3.5h8V16M16.5 16l1.4 22h12.2l1.4-22M21.5 21.5v11M26.5 21.5v11"/></g><path d="M11 39 37 9" stroke="#3a414e" stroke-width="7"/><path d="M11 39 37 9" stroke-width="2.6"/></svg>No file deleted without your OK</span>
     </h2>
     <div class="pp-vow-c">
       <p class="pp-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your documents stay yours</p>
-      <p class="pp-vow-l">On<span class="nm-c">Trac</span> works in your own folders and never sends your documents anywhere. Before it organizes a matter it shows you the plan, and you can undo it.</p>
+      <p class="pp-vow-l">On<span class="nm-c">Trac</span>&rsquo;s AI reads your papers on your computer, and nothing it reads leaves it. Your cases and every version of your drafts stay in your own folders.</p>
     </div>
   </div>
 </section>
 
-<!-- WHAT MAKES IT BETTER: the product first, then three named rivals -->
+<!-- 4. WHAT MAKES IT BETTER: the comparison, unchanged for now; the founder will revise it last (2026-12-13) -->
 <section class="pp-diff" id="different" aria-labelledby="h-diff">
   <div class="wrap">
     <h2 class="pp-h" id="h-diff">Better design equals better results</h2>
@@ -114,35 +166,35 @@
   </div>
 </section>
 
-<!-- THE VIDEO TOUR (a picture of the product until the video exists), with two companions -->
+<!-- 5. THE VIDEO TOUR (a drawing until the promo is approved; leave room for its chapter list under it), with two companions -->
 <section class="pp-tour wide" id="tour" aria-labelledby="h-tour">
   <div class="wrap">
     <div class="pp-extras">
       <div class="pp-note">
-        <div class="pp-note-s pp-note-s1 c" aria-hidden="true"><svg class="pp-note-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="17" r="6"/><path d="M6 39c0-7 5-11 12-11s12 4 12 11"/><circle cx="34" cy="19" r="4.5"/><path d="M33 29c6 0 9.5 3.5 9.5 9"/></svg></div>
+        <div class="pp-note-s pp-note-s1 c" aria-hidden="true"><svg class="pp-note-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h14l8 8v24H14z"/><path d="M28 8v8h8M19 24h12M19 30h12"/><path d="M8 14v30h22"/></svg></div>
         <div class="pp-note-b">
-          <p class="pp-note-t">Your staff use it free</p>
-          <p class="l">Paralegals and assistants use On<span class="nm-c">Trac</span> at no charge.</p>
+          <p class="pp-note-t">Three programs in one app</p>
+          <p>Beside OnTrialtracker, DocTracker saves a numbered version of your Word or Excel draft with one keystroke, and FileTracker keeps each matter&rsquo;s folders in order.</p>
         </div>
       </div>
       <div class="pp-note">
-        <div class="pp-note-s pp-note-s1 c" aria-hidden="true"><svg class="pp-note-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h10l4 5h12v20H11z"/><path d="M19 29.5l4.5 4.5 7.5-9"/></svg></div>
+        <div class="pp-note-s pp-note-s2" aria-hidden="true"><div class="pp-claude"><img class="pp-claude-m" alt="" width="48" height="48" src="/assets/product/claude-mark.svg"><img class="pp-claude-w" alt="" width="1125" height="278" src="/assets/product/claude-wordmark.webp"></div></div>
         <div class="pp-note-b">
-          <p class="pp-note-t">Leave anytime, keep everything</p>
-          <p class="l">If you remove On<span class="nm-c">Trac</span>, every version stays in its place.</p>
+          <p class="pp-note-t">The On<span class="nm-c">Trac</span> plugin for Claude</p>
+          <p>Optional. Every entry Claude makes is tied to the evidence and record in the case, and the plugin verifies the entries are accurate and correct.</p>
         </div>
       </div>
     </div>
-    <h2 id="h-tour">Watch discovery, drafts and folders fall into order</h2>
+    <h2 id="h-tour">Watch a case come together</h2>
     <div class="pp-tour-v">
-      <div class="pp-video" role="img" aria-label="OnTrac&rsquo;s list of saved versions of a draft, the newest marked Current. Video tour coming soon.">
-        <div class="win pp-vwin" aria-hidden="true">
-          <div class="win-bar"><i></i><i></i><i></i><b>On<span class="nm-c">Trac</span> &mdash; Demand Letter (dv04).docx</b></div>
+      <div class="pp-video" role="img" aria-label="A drawing of OnTrialtracker&rsquo;s Elements page for an invented negligence claim: the proof of each element and its strength. Video tour coming soon.">
+        <div class="win pp-vwin tw" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><b>On<span class="nm-c">Trac</span> &mdash; Elements &middot; Negligence (CLM-001)</b></div>
           <div class="win-body">
-            <div class="ver cur"><span class="n">dv04</span><span><span class="row-t">Added damages paragraph</span><br><span class="t">Today, 4:12 PM</span></span><span class="r">Current</span></div>
-            <div class="ver"><span class="n">dv03</span><span>Client comments accepted<br><span class="t">Today, 3:40 PM</span></span><span class="r">Restore</span></div>
-            <div class="ver"><span class="n">dv02</span><span>Sent to co-counsel<br><span class="t">Yesterday</span></span><span class="r">Restore</span></div>
-            <div class="ver"><span class="n">dv01</span><span>First draft<br><span class="t">Monday</span></span><span class="r">Restore</span></div>
+            <div class="tw-el"><b>Duty</b><span>Deposition of K. Ames; admitted RFA 3</span><em>STRONG</em></div>
+            <div class="tw-el"><b>Breach</b><span>Document production BWH 000114&ndash;000131</span><em>ADEQUATE</em></div>
+            <div class="tw-el"><b>Causation</b><span>No proof linked</span><em class="gap">GAP</em></div>
+            <div class="tw-el"><b>Damages</b><span>Witness: Dr. L. Ortiz; medical bills</span><em>WEAK</em></div>
           </div>
         </div>
       </div>
@@ -151,10 +203,10 @@
   </div>
 </section>
 
-<!-- THE CLOSER, with Order Now and the features page beside it (founder, 2026-12-09: in place of the white band that held "Every feature") -->
+<!-- 6. THE CLOSER, with Order Now and the features page beside it -->
 <section class="pp-closer" aria-labelledby="h-closer">
   <div class="wrap">
-    <h2 id="h-closer">Three fewer things to carry in your head</h2>
+    <h2 id="h-closer">Keep your cases on track</h2>
     <p class="pp-closer-b"><a class="btn pp-btn-c" href="/order/">Order Now</a><a class="btn btn-ghost" href="/ontrac/features/">See every feature</a></p>
   </div>
 </section>
@@ -170,7 +222,7 @@
       <div><h4>Resources</h4><ul><li><a href="/order/">Order</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/news/">Launch News</a></li><li><a href="/verify/">Verify a copy</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/#contact">Contact</a></li><li><a href="/#support">Support</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
     </div>
-    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. OnSide&trade;, OnTime&trade;, OnTrac&trade;, OnFile&trade; and OnTrial&trade; are trademarks of OnSide Software, Inc. Clio, MyCase, PracticePanther, Word, Excel and Claude are trademarks of their owners. App windows on this page are illustrations with fictional names.</p>
+    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. OnSide&trade;, OnTime&trade;, OnTrac&trade;, OnFile&trade; and OnTrial&trade; are trademarks of OnSide Software, Inc. Word, Excel and Claude are trademarks of their owners. App windows on this page are illustrations with fictional names.</p>
   </div>
 </footer>
 <link rel="stylesheet" href="/assets/help.css?v=41f61d0d53">
