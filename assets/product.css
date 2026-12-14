@@ -54,6 +54,8 @@
 .pp-btn-dl { background: #fff; color: var(--c-ink, var(--c)); border-color: var(--c); font-weight: 500; padding: 16px 24px; }
 .pp-btn-dl::before { content: "\2193"; font-weight: 700; }
 .pp-btn-dl:hover { background: color-mix(in srgb, var(--c) 9%, #fff); }
+/* "Download for Windows on ARM" (OnTrac) is wider than the smallest phones: there its words wrap inside the button instead of running off the screen */
+.pp-btn-dl { max-width: 100%; white-space: normal; }
 .top .btn-primary.pp-top { background: var(--pp-top, #0e6b62); }
 /* The founder's rule: wherever the name appears in text, "Time" is green (light teal on dark grounds; the text color on full teal). */
 .prod { --tm: var(--c); }
