@@ -26,6 +26,16 @@
 <link rel="stylesheet" href="/assets/product-base.css?v=d0f34e413c">
 <link rel="stylesheet" href="/assets/product.css?v=93a816d1ba">
 <link rel="stylesheet" href="/assets/product-quiet.css?v=d8085cd9c8">
+<style>
+/* Comparison: solid dark crosses, and a See every feature button under the table with the footnote beside it (founder, 2026-12-13; as on the OnTrac page) */
+.prod.quiet .pp-cmp .mk.n { color: var(--sheet-fg); opacity: 1; font-size: 1.05rem; font-weight: 700; }
+.prod.quiet .pp-cmp .mk.p.half { color: var(--sheet-fg); opacity: .65; font-size: 1.3rem; font-weight: 400; }
+.prod .pp-diff-foot { display: flex; align-items: flex-start; gap: 32px; margin-top: 24px; }
+.prod .pp-diff-b { margin: 0; flex: none; }
+.prod .pp-diff-b .btn-ghost { color: var(--c-ink); border-color: var(--c); border-width: 2px; font-size: 1.25rem; font-weight: 600; padding: 16px 30px; }
+.prod .pp-diff-foot .pp-vs-fn { margin: 0; flex: 1; max-width: none; text-wrap: pretty; }
+@media (max-width: 640px) { .prod.quiet .pp-cmp .mk.n { font-size: .9rem; } .prod.quiet .pp-cmp .mk.p.half { font-size: 1.1rem; } .prod .pp-diff-foot { flex-direction: column; gap: 18px; } .prod .pp-diff-b .btn-ghost { font-size: 1.125rem; padding: 14px 24px; } }
+</style>
 </head>
 <body class="quiet-page">
 <header class="top">
@@ -114,13 +124,16 @@
           <tr><th scope="row" class="us"><b>Your activity stays private</b><span>It never leaves your computer for the cloud.</span></th><td><span class="mk n" role="img" aria-label="No">&#10005;</span></td><td><span class="mk n" role="img" aria-label="No">&#10005;</span></td><td><span class="mk n" role="img" aria-label="No">&#10005;</span></td></tr>
           <tr><th scope="row" class="us"><b>AI-drafted descriptions</b><span>On<span class="ot-time">Time</span>&rsquo;s own AI drafts each description on your computer, and nothing it reads leaves it. You approve every entry.</span></th><td><span class="mk p" role="img" aria-label="Uses AI: its website says AI can write your entries">Uses AI</span></td><td><span class="mk p" role="img" aria-label="Uses AI: its website says AI can write your entries">Uses AI</span></td><td><span class="mk p" role="img" aria-label="Optional AI: its AI descriptions can be switched off">Optional AI</span></td></tr>
           <tr><th scope="row" class="us"><b>Your documents stay on your computer</b><span>On<span class="ot-time">Time</span>&rsquo;s AI reads your documents on your computer, and nothing it reads leaves it.</span></th><td><span class="mk n" role="img" aria-label="No: its website says it accesses the contents of your files and correspondence">&#10005;</span></td><td><span class="mk n" role="img" aria-label="No: its website says it reads the content of your work">&#10005;</span></td><td><span class="mk p" role="img" aria-label="Titles only: its website says it finds the case reference in the window title">Titles only</span></td></tr>
-          <tr><th scope="row" class="us"><b>No screenshots</b><span>On<span class="ot-time">Time</span> never takes an image of your screen.</span></th><td><span class="mk p" role="img" aria-label="Partly: it says it takes no screenshots, and it offers an optional desktop app with screen monitoring">Partly</span></td><td><span class="mk n" role="img" aria-label="No: its privacy policy speaks of deleting screenshots">&#10005;</span></td><td><span class="mk y" role="img" aria-label="Yes">&#10003;</span></td></tr>
+          <tr><th scope="row" class="us"><b>No screenshots</b><span>On<span class="ot-time">Time</span> never takes an image of your screen.</span></th><td><span class="mk p half" role="img" aria-label="Partly: it says it takes no screenshots, and it offers an optional desktop app with screen monitoring">&#9680;</span></td><td><span class="mk n" role="img" aria-label="No: its privacy policy speaks of deleting screenshots">&#10005;</span></td><td><span class="mk y" role="img" aria-label="Yes">&#10003;</span></td></tr>
           <tr><th scope="row" class="us"><b>Posts to your practice management software</b><span>On<span class="ot-time">Time</span> sends approved entries to most of the popular practice management systems (PMS) used by attorneys for billing, such as Clio, MyCase, PracticePanther and Rocket Matter.</span></th><td><span class="mk p" role="img" aria-label="Two of the four: Clio and MyCase">2 of 4</span></td><td><span class="mk p" role="img" aria-label="Three of the four: Clio, MyCase and PracticePanther">3 of 4</span></td><td><span class="mk p" role="img" aria-label="Two of the four: Clio and PracticePanther">2 of 4</span></td></tr>
           <tr><th scope="row" class="us"><b>Month to month</b><span>No annual contract. Cancel anytime.</span></th><td><span class="mk y" role="img" aria-label="Yes">&#10003;</span></td><td><span class="mk n" role="img" aria-label="No">&#10005;</span></td><td><span class="mk y" role="img" aria-label="Yes">&#10003;</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="pp-vs-fn">Based on each company&rsquo;s own website, November 11, 2026; practice management software, November 25, 2026; document contents, December 9, 2026. Billables AI says it takes no screenshots and offers an optional desktop app that monitors the apps you choose. Billables AI says it accesses the contents of your files and correspondence without storing them; Ajax says it reads the content of your work, and its privacy policy speaks of deleting screenshots after 3 days; WiseTime says it finds the case reference in the window title. Of the four systems named, Billables AI lists Clio and MyCase; Ajax lists Clio, MyCase and PracticePanther; WiseTime lists Clio and PracticePanther. &ldquo;Uses AI&rdquo; means the company&rsquo;s website says AI can write your entries; WiseTime&rsquo;s AI descriptions are optional. Billables AI, Ajax and WiseTime are trademarks of their owners.</p>
+    <div class="pp-diff-foot">
+      <p class="pp-diff-b"><a class="btn btn-ghost" href="/ontime/features/">See every feature</a></p>
+      <p class="pp-vs-fn">Based on each company&rsquo;s own website, November 11, 2026; practice management software, November 25, 2026; document contents, December 9, 2026. A half-filled circle (&#9680;) means partly: Billables AI says it takes no screenshots and offers an optional desktop app that monitors the apps you choose. Billables AI says it accesses the contents of your files and correspondence without storing them; Ajax says it reads the content of your work, and its privacy policy speaks of deleting screenshots after 3 days; WiseTime says it finds the case reference in the window title. Of the four systems named, Billables AI lists Clio and MyCase; Ajax lists Clio, MyCase and PracticePanther; WiseTime lists Clio and PracticePanther. &ldquo;Uses AI&rdquo; means the company&rsquo;s website says AI can write your entries; WiseTime&rsquo;s AI descriptions are optional. Billables AI, Ajax and WiseTime are trademarks of their owners.</p>
+    </div>
   </div>
 </section>
 

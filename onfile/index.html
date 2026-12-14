@@ -26,6 +26,15 @@
 <link rel="stylesheet" href="/assets/product-base.css?v=d0f34e413c">
 <link rel="stylesheet" href="/assets/product.css?v=93a816d1ba">
 <link rel="stylesheet" href="/assets/product-quiet.css?v=d8085cd9c8">
+<style>
+/* Comparison: solid dark crosses, and a See every feature button under the table with the footnote beside it (founder, 2026-12-13; as on the OnTrac page) */
+.prod.quiet .pp-cmp .mk.n { color: var(--sheet-fg); opacity: 1; font-size: 1.05rem; font-weight: 700; }
+.prod .pp-diff-foot { display: flex; align-items: flex-start; gap: 32px; margin-top: 24px; }
+.prod .pp-diff-b { margin: 0; flex: none; }
+.prod .pp-diff-b .btn-ghost { color: var(--c-ink); border-color: var(--c); border-width: 2px; font-size: 1.25rem; font-weight: 600; padding: 16px 30px; }
+.prod .pp-diff-foot .pp-vs-fn { margin: 0; flex: 1; max-width: none; text-wrap: pretty; }
+@media (max-width: 640px) { .prod.quiet .pp-cmp .mk.n { font-size: .9rem; } .prod .pp-diff-foot { flex-direction: column; gap: 18px; } .prod .pp-diff-b .btn-ghost { font-size: 1.125rem; padding: 14px 24px; } }
+</style>
 </head>
 <body class="quiet-page">
 <header class="top">
@@ -113,7 +122,10 @@
         </tbody>
       </table>
     </div>
-    <p class="pp-vs-fn">Based on each company&rsquo;s own website, November 11 and 12, 2026. A cross means the company does not offer it there. &ldquo;Uses AI&rdquo; means its website advertises AI in the product. &ldquo;Not advertised&rdquo; means its website does not mention it. Each company files in a different set of courts. eFile Made Easy&rsquo;s terms set a minimum monthly bill. InfoTrack, eFileMadeEasy and eFiling.us are trademarks of their owners.</p>
+    <div class="pp-diff-foot">
+      <p class="pp-diff-b"><a class="btn btn-ghost" href="/onfile/features/">See every feature</a></p>
+      <p class="pp-vs-fn">Based on each company&rsquo;s own website, November 11 and 12, 2026. A cross means the company does not offer it there. &ldquo;Uses AI&rdquo; means its website advertises AI in the product. &ldquo;Not advertised&rdquo; means its website does not mention it. Each company files in a different set of courts. eFile Made Easy&rsquo;s terms set a minimum monthly bill. InfoTrack, eFileMadeEasy and eFiling.us are trademarks of their owners.</p>
+    </div>
   </div>
 </section>
 
