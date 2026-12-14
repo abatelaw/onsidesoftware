@@ -59,7 +59,9 @@
 }
 /* Comparison marks on this page: a half-filled circle for "partly", and solid dark crosses (founder, 2026-12-13) */
 .prod-ontrac.quiet .pp-cmp .mk.n { color: var(--sheet-fg); opacity: 1; font-size: 1.05rem; font-weight: 700; }
-.prod-ontrac.quiet .pp-cmp .mk.p { color: var(--sheet-fg); font-size: 1.3rem; font-weight: 400; }
+.prod-ontrac.quiet .pp-cmp .mk.p { color: var(--sheet-fg); opacity: .65; font-size: 1.3rem; font-weight: 400; }
+/* The footnote runs the full width of the table */
+.prod-ontrac .pp-vs-fn { max-width: none; text-wrap: pretty; }
 @media (max-width: 640px) { .prod-ontrac.quiet .pp-cmp .mk.n { font-size: .9rem; } .prod-ontrac.quiet .pp-cmp .mk.p { font-size: 1.1rem; } }
 </style>
 </head>
