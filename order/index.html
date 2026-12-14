@@ -254,6 +254,11 @@ sup.fn { font-size: .7em; line-height: 0; vertical-align: super; }
 .price .amt small { display: block; font-family: var(--body); font-weight: 400; font-size: .78rem; color: var(--muted); margin-top: 6px; letter-spacing: .02em; }
 .price ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: .97rem; color: var(--muted); }
 .price .btn { justify-self: start; }
+/* Download buttons under Start your free trial, filled in by /assets/download.js from the app's server (Mac, Windows, and Windows on ARM where the server lists it); empty, and so hidden, until then (founder, 2026-12-13) */
+.price .pdl { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.price .pdl:empty { display: none; }
+.price .pdl .btn { padding: 10px 18px; font-size: .92rem; white-space: normal; max-width: 100%; }
+.price .pdl .btn::before { content: "\2193"; font-weight: 700; }
 .price .pterms { margin: 0; font-size: .97rem; color: var(--fg); }
 .price .poffer { margin: 0; font-size: .9rem; color: var(--muted); }
 .suite-buy .pterms { margin: 0; font-size: .95rem; color: #3d4552; }
@@ -415,6 +420,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
           <li>A phone app for iPhone and Android, for calls and meetings away from your desk</li>
         </ul>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/aFacMZcRfaE493ybEc00007">Start your free trial</a>
+        <p class="pdl" data-download="ontime"></p>
         <p class="pfine">Introductory offer for subscribers who sign up by February 28, 2027. We reserve the right to modify or extend the deadline without notice. After 12 months, $129 a month per lawyer, or $99 for firms with four or more lawyers. Staff seats $49 throughout.</p>
       </div>
       <div class="price" style="--c:var(--teal)">
@@ -441,6 +447,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
           <li>Works in your own folders, and its AI runs on your computer</li>
         </ul>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/bJebIVcRf4fGdjObEc00005">Start your free trial</a>
+        <p class="pdl" data-download="ontrac"></p>
       </div>
       <div class="price" style="--c:var(--rust)">
         <h3>More lawyers, and staff</h3>
@@ -591,5 +598,6 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
 <link rel="stylesheet" href="/assets/help.css?v=41f61d0d53">
 <script src="/assets/help.js" defer></script>
 <script src="/assets/ref.js" defer></script>
+<script src="/assets/download.js" defer></script>
 </body>
 </html>
