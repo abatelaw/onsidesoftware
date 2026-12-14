@@ -220,3 +220,6 @@
 .quiet.prod-onfile .pp-tour.wide .pp-tour-v { width: 100%; max-width: 820px; justify-self: center; }
 .quiet.prod-onfile .pp-tour.wide h2 { text-align: center; }
 .quiet.prod-onfile .pp-tour.wide .pp-kicker { text-align: center; }
+
+/* Features pages: Order Now and the download buttons in the closer (founder, 2026-12-13). Once the download buttons are in, the row goes under the closing line, so up to four buttons fit and wrap on narrow screens. */
+@media (min-width: 641px) { .pp-closer .wrap:has(.pp-btn-dl) { flex-wrap: wrap; } .pp-closer .wrap:has(.pp-btn-dl) h2 { flex: 1 1 100%; } .pp-closer-b:has(.pp-btn-dl) { flex: 1 1 100%; } }
