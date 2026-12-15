@@ -1,0 +1,6 @@
+/* OnSide's social accounts in the footer: a black drawing in a white circle with a grey ring, as on every OnSide button */
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+footer .social a { display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border: 1px solid #b9bdc1; border-radius: 50%; background: #ffffff; }
+footer .social a:hover { background: #e4e6e8; }
+footer .social a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+footer .social img { display: block; width: 18px; height: 18px; }
