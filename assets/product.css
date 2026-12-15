@@ -586,9 +586,3 @@
   .pf-items li { padding: 13px 16px 14px 50px; }
   .pf-items li::before { left: 14px; top: 13px; width: 24px; height: 24px; font-size: .78rem; }
 }
-
-/* App Store and Google Play badges (OnTime phone app, 2026-12-15); the same sizes as the MXNOW page */
-.store-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 14px 0 4px; }
-.store-badges a { display: block; line-height: 0; border-radius: 8px; }
-.store-badges .as { height: 44px; width: auto; }
-.store-badges .gp { height: 65.5px; width: auto; margin: -10.75px; }
