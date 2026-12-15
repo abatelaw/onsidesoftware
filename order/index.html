@@ -254,7 +254,7 @@ sup.fn { font-size: .7em; line-height: 0; vertical-align: super; }
 .price .amt small { display: block; font-family: var(--body); font-weight: 400; font-size: .78rem; color: var(--muted); margin-top: 6px; letter-spacing: .02em; }
 .price ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: .97rem; color: var(--muted); }
 .price .btn { justify-self: start; }
-/* Download buttons under Start your free trial, filled in by /assets/download.js from the app's server (Mac, Windows, and Windows on ARM where the server lists it); empty, and so hidden, until then (founder, 2026-12-13) */
+/* Unused since 2026-12-15: the "Free 7 day trial" button now opens a menu of versions (assets/download.js). Kept for the old .pdl markup. */
 .price .pdl { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .price .pdl:empty { display: none; }
 .price .pdl .btn { padding: 10px 18px; font-size: .92rem; white-space: normal; max-width: 100%; }
@@ -419,8 +419,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
           <li>Once you approve them, sends the billable time to your practice management billing software</li>
           <li>A phone app for iPhone and Android, for calls and meetings away from your desk</li>
         </ul>
-        <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/aFacMZcRfaE493ybEc00007">Start your free trial</a>
-        <p class="pdl" data-download="ontime"></p>
+        <a class="btn btn-primary btn-sm" data-trial="ontime" href="https://buy.stripe.com/aFacMZcRfaE493ybEc00007">Free 7 day trial</a>
         <p class="pfine">Introductory offer for subscribers who sign up by February 28, 2027. We reserve the right to modify or extend the deadline without notice. After 12 months, $129 a month per lawyer, or $99 for firms with four or more lawyers. Staff seats $49 throughout.</p>
       </div>
       <div class="price" style="--c:var(--teal)">
@@ -446,8 +445,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
           <li>Three programs in one app: OnTrialtracker, Doctracker and Filetracker</li>
           <li>Works in your own folders, and its AI runs on your computer</li>
         </ul>
-        <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/bJebIVcRf4fGdjObEc00005">Start your free trial</a>
-        <p class="pdl" data-download="ontrac"></p>
+        <a class="btn btn-primary btn-sm" data-trial="ontrac" href="https://buy.stripe.com/bJebIVcRf4fGdjObEc00005">Free 7 day trial</a>
       </div>
       <div class="price" style="--c:var(--rust)">
         <h3>More lawyers, and staff</h3>
@@ -474,7 +472,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
         <p class="otag">Limited time offer</p>
         <p class="amt">$139 a month<small>PER LAWYER, FIRST 12 MONTHS &middot; 7 DAYS FREE &middot; MAC AND WINDOWS</small></p>
         <p class="pterms">Take advantage of this limited-time introductory offer: $139 a month per lawyer for your first 12 months.</p>
-        <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28E14h18x27ybbG5fO00008">Start your free trial</a>
+        <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28E14h18x27ybbG5fO00008">Free 7 day trial</a>
         <p class="pfine">Introductory offer for subscribers who sign up by February 28, 2027. We reserve the right to modify or extend the deadline without notice. After 12 months, $159 a month per lawyer, or $129 for firms with four or more lawyers, who pay $129 from the start. The OnTrial Notebook, Professional edition, comes with your first paid month, and you keep it if you cancel.</p>
       </div>
     </div>
@@ -603,5 +601,6 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
 <script src="/assets/help.js" defer></script>
 <script src="/assets/ref.js" defer></script>
 <script src="/assets/download.js" defer></script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>
