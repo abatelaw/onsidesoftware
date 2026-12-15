@@ -4,3 +4,5 @@
 # Partner referral link (Partner Program Agreement 1.2): /r/<code> opens the home page with the partner's code, which
 # /assets/ref.js carries to each Stripe checkout link as client_reference_id=partner-<code>.
 /r/:code /?ref=:code 302
+/assets/video/onfile-tour.mp4 /assets/video/onfile-tour-3.mp4 301
+/assets/video/onfile-tour-2.mp4 /assets/video/onfile-tour-3.mp4 301
