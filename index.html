@@ -229,6 +229,8 @@ sup.fn { font-size: .7em; line-height: 0; vertical-align: super; }
 .values { background: var(--ink-deep); color: var(--on-ink); margin-top: 76px; padding-block: 96px; }
 .values .eyebrow { color: var(--on-ink-muted); }
 .values .sub { color: var(--on-ink-muted); }
+.values .one-line { max-width: none; }
+@media (min-width: 820px) { .values .one-line { white-space: nowrap; } }
 .vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
 .vtile { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r-md); padding: 30px 28px; }
 .vtile .num { font-family: var(--display); font-weight: 700; font-size: 3rem; line-height: 1; margin: 0 0 12px; }
@@ -381,7 +383,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .app-card { transition: none; } .btn:hover, .app-card:hover { transform: none; } }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OnSide Software, Inc.","url":"https://www.onsidesoftware.com/","sameAs":["https://www.linkedin.com/company/onsidesoftware","https://x.com/onsidesoftware","https://www.instagram.com/onsidesoftwarehq/","https://www.facebook.com/onsidesoftware","https://www.youtube.com/@OnSideSoftwareHQ"],"logo":"https://www.onsidesoftware.com/logo.svg","email":"info@onsidesoftware.com","telephone":"+1-602-641-9494","description":"OnSide Software, Inc. builds applications for lawyers and legal teams.","address":{"@type":"PostalAddress","streetAddress":"300 W. Clarendon Ave., Ste. 130","addressLocality":"Phoenix","addressRegion":"AZ","postalCode":"85013","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OnSide Software, Inc.","url":"https://www.onsidesoftware.com/","sameAs":["https://www.linkedin.com/company/onsidesoftware","https://x.com/onsidesoftware","https://www.instagram.com/onsidesoftwarehq/","https://www.tiktok.com/@onsidesoftware","https://www.facebook.com/onsidesoftware","https://www.youtube.com/@OnSideSoftwareHQ"],"logo":"https://www.onsidesoftware.com/logo.svg","email":"info@onsidesoftware.com","telephone":"+1-602-641-9494","description":"OnSide Software, Inc. builds applications for lawyers and legal teams.","address":{"@type":"PostalAddress","streetAddress":"300 W. Clarendon Ave., Ste. 130","addressLocality":"Phoenix","addressRegion":"AZ","postalCode":"85013","addressCountry":"US"}}</script>
 <link rel="stylesheet" href="/assets/site-quiet.css">
 <link rel="stylesheet" href="/assets/social.css">
 </head>
@@ -449,7 +451,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
   <div class="wrap center">
     <p class="eyebrow">Smarter, by design</p>
     <h2 class="big" id="h-values">Built by a lawyer, for the way lawyers work.</h2>
-    <p class="sub">We design around the working habits and confidentiality duties of the legal profession.</p>
+    <p class="sub one-line">We design around the working habits and confidentiality duties of the legal profession.</p>
     <div class="vgrid">
       <div class="vtile"><p class="num">30+</p><h3>Years in practice</h3><p>Our software is created by an attorney with more than thirty years of experience in the practice of law.</p></div>
       <div class="vtile"><p class="num">You</p><h3>Approve everything</h3><p>OnTime writes draft time entries for your approval. OnFile stops for you to review and submit. Nothing happens behind your back.</p></div>
@@ -509,7 +511,7 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><p class="fname">OnSide Software</p><p style="margin:0">Software for the practice of law.<br>Phoenix, Arizona.</p><p class="social"><a href="https://www.linkedin.com/company/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on LinkedIn" title="LinkedIn"><img src="/assets/social/linkedin.svg" alt="" width="18" height="18"></a><a href="https://x.com/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on X" title="X"><img src="/assets/social/x.svg" alt="" width="18" height="18"></a><a href="https://www.instagram.com/onsidesoftwarehq/" target="_blank" rel="noopener" aria-label="OnSide Software on Instagram" title="Instagram"><img src="/assets/social/instagram.svg" alt="" width="18" height="18"></a><a href="https://www.facebook.com/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on Facebook" title="Facebook"><img src="/assets/social/facebook.svg" alt="" width="18" height="18"></a><a href="https://www.youtube.com/@OnSideSoftwareHQ" target="_blank" rel="noopener" aria-label="OnSide Software on YouTube" title="YouTube"><img src="/assets/social/youtube.svg" alt="" width="18" height="18"></a></p></div>
+      <div><p class="fname">OnSide Software</p><p style="margin:0">Software for the practice of law.<br>Phoenix, Arizona.</p><p class="social"><a href="https://www.linkedin.com/company/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on LinkedIn" title="LinkedIn"><img src="/assets/social/linkedin.svg" alt="" width="18" height="18"></a><a href="https://x.com/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on X" title="X"><img src="/assets/social/x.svg" alt="" width="18" height="18"></a><a href="https://www.instagram.com/onsidesoftwarehq/" target="_blank" rel="noopener" aria-label="OnSide Software on Instagram" title="Instagram"><img src="/assets/social/instagram.svg" alt="" width="18" height="18"></a><a href="https://www.tiktok.com/@onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on TikTok" title="TikTok"><img src="/assets/social/tiktok.svg" alt="" width="18" height="18"></a><a href="https://www.facebook.com/onsidesoftware" target="_blank" rel="noopener" aria-label="OnSide Software on Facebook" title="Facebook"><img src="/assets/social/facebook.svg" alt="" width="18" height="18"></a><a href="https://www.youtube.com/@OnSideSoftwareHQ" target="_blank" rel="noopener" aria-label="OnSide Software on YouTube" title="YouTube"><img src="/assets/social/youtube.svg" alt="" width="18" height="18"></a></p></div>
       <div><h4>Products</h4><ul><li><a href="/ontime/">OnTime</a></li><li><a href="/ontrac/">OnTrac</a></li><li><a href="/onfile/">OnFile</a></li><li><a href="/ontrial/">OnTrial Notebook</a></li></ul></div>
       <div><h4>Resources</h4><ul><li><a href="/order/">Order</a></li><li><a href="#faq">FAQ</a></li><li><a href="/news/">Launch News</a></li><li><a href="/verify/">Verify a copy</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#contact">Contact</a></li><li><a href="/#support">Support</a></li><li><a href="/apps/">Phone apps</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
