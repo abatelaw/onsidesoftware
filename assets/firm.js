@@ -167,8 +167,11 @@
       count.appendChild(el("span", { class: "firm-over", text: "More computers than lawyer seats: release the ones no longer used, or add licenses to your subscription." }));
     }
     part.appendChild(count);
+    // Firm Plan (5 or more OnTime lawyer licenses): the firm's settings and setup file.
+    var plan = app === "ontime" && a.firm_plan ? firmPlan(lic, a.settings) : null;
     if (!a.installs.length) {
       part.appendChild(el("p", { text: "No computer has checked in yet." }));
+      if (plan) part.appendChild(plan);
       return part;
     }
     var body = el("tbody");
@@ -177,7 +180,120 @@
       el("thead", {}, [el("tr", {}, ["Person", "Computer", "System", "Version", "First seen", "Last seen", "Status", ""].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
       body,
     ])]));
+    if (plan) part.appendChild(plan);
     return part;
+  }
+
+  // ---- Firm Plan: settings and the setup file ------------------------------
+
+  var BILLING = [["", "Each lawyer chooses"], ["clio", "Clio"], ["mycase", "MyCase"], ["practicepanther", "PracticePanther"], ["rocketmatter", "Rocket Matter"]];
+
+  function lines(text) {
+    return text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function choose(id, options, now) {
+    var s = el("select", { id: id });
+    options.forEach(function (o) {
+      var opt = el("option", { value: o[0], text: o[1] });
+      if (String(o[0]) === String(now)) opt.selected = true;
+      s.appendChild(opt);
+    });
+    return s;
+  }
+  function box(id, label, hint, values) {
+    var t = el("textarea", { id: id, rows: "3", spellcheck: "false" });
+    t.value = (values || []).join("\n");
+    return el("label", { class: "firm-field", for: id }, [el("span", { text: label }), el("small", { text: hint }), t]);
+  }
+
+  function firmPlan(lic, settings) {
+    var s = settings || { rounding: null, never_record: { apps: [], sites: [] }, folders: { mac: [], windows: [] }, billing: null };
+    var key = (lic.account || "x").replace(/\W/g, "");
+    var id = function (n) { return "fs-" + n + "-" + key; };
+    var hours = [["", "Each lawyer chooses"], ["6", "0.1 hour"], ["12", "0.2 hour"]];
+    var r = s.rounding || {};
+    var inc = choose(id("inc"), hours, r.increment || "");
+    var min = choose(id("min"), hours, r.minimum || "");
+    var bill = choose(id("bill"), BILLING, s.billing || "");
+    var apps = box(id("apps"), "Apps never recorded", "One a line, as OnTime names them (Spotify, Messages).", s.never_record.apps);
+    var sites = box(id("sites"), "Websites never recorded", "One a line (espn.com).", s.never_record.sites);
+    var mac = box(id("mac"), "Shared matter folders on Macs", "One a line (/Volumes/Clients).", s.folders.mac);
+    var win = box(id("win"), "Shared matter folders on Windows", "One a line (S:\\Clients or \\\\server\\Clients).", s.folders.windows);
+    var save = el("button", { type: "button", text: "Save firm settings" });
+    var download = el("button", { type: "button", class: "firm-link", text: "Download the firm setup file" });
+    var result = el("div", { class: "result", hidden: "", "aria-live": "polite" });
+    function tell(ok, head, text) {
+      result.hidden = false;
+      result.className = "result " + (ok ? "ok" : "bad");
+      result.textContent = "";
+      result.appendChild(el("strong", { text: head }));
+      result.appendChild(document.createTextNode(" " + text));
+    }
+    save.addEventListener("click", function () {
+      if (!inc.value !== !min.value) return tell(false, "Not saved.", "Choose both rounding settings, or neither.");
+      var body = {
+        account: lic.account, app: "ontime",
+        settings: {
+          rounding: inc.value ? { increment: Number(inc.value), minimum: Number(min.value) } : null,
+          never_record: { apps: lines(apps.lastChild.value), sites: lines(sites.lastChild.value) },
+          folders: { mac: lines(mac.lastChild.value), windows: lines(win.lastChild.value) },
+          billing: bill.value || null,
+        },
+      };
+      save.disabled = true;
+      call("POST", "/v1/firm/settings", body).then(function (r) {
+        if (r.code === 401) return signedOut("Your sign-in has ended. Enter your email address to sign in again.");
+        if (r.code === 200) return load().then(function () { say("seats-result", true, "Firm settings saved.", "Each computer follows them at its next license check, within about a week."); });
+        var why = {
+          rounding: "Choose a rounding rule from the list.",
+          apps: "Up to 50 apps, each up to 200 characters.",
+          sites: "Each website should be a site's address, like espn.com.",
+          mac_folders: "Each Mac folder should be a full path starting with /.",
+          windows_folders: "Each Windows folder should start with a drive (S:\\) or a server (\\\\server\\share).",
+          billing: "Choose a billing system from the list.",
+        }[r.body && r.body.field] || "OnSide's service did not accept that. Please reload the page and try again.";
+        tell(false, "Not saved.", why);
+      }).catch(function () {
+        tell(false, "Not saved.", "This page could not reach OnSide. Check the internet connection and try again.");
+      }).then(function () { save.disabled = false; });
+    });
+    download.addEventListener("click", function () {
+      var sess = session();
+      if (!sess) return signedOut("Your sign-in has ended. Enter your email address to sign in again.");
+      download.disabled = true;
+      fetch(API + "/v1/firm/setup-file?account=" + encodeURIComponent(lic.account), {
+        headers: { Authorization: "Bearer " + sess.session }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer",
+      }).then(function (r) {
+        if (r.status === 401) return signedOut("Your sign-in has ended. Enter your email address to sign in again.");
+        if (!r.ok) return tell(false, "Not downloaded.", "OnSide's service did not give the file. Please reload the page and try again.");
+        return r.blob().then(function (b) {
+          var a = el("a", { href: URL.createObjectURL(b), download: "OnTime Firm Setup.json" });
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        });
+      }).catch(function () {
+        tell(false, "Not downloaded.", "This page could not reach OnSide. Check the internet connection and try again.");
+      }).then(function () { download.disabled = false; });
+    });
+    return el("div", { class: "firm-plan" }, [
+      el("h3", { text: "Firm settings" }),
+      el("p", { text: "Set once for every OnTime computer at the firm. Each lawyer's OnTime follows them, and a lawyer cannot change them. Leave a setting empty to let each lawyer choose." }),
+      el("div", { class: "firm-grid" }, [
+        el("label", { class: "firm-field", for: inc.id }, [el("span", { text: "Rounding: round up to" }), inc]),
+        el("label", { class: "firm-field", for: min.id }, [el("span", { text: "Rounding: smallest entry" }), min]),
+        el("label", { class: "firm-field", for: bill.id }, [el("span", { text: "Billing system" }), bill]),
+      ]),
+      el("div", { class: "firm-grid" }, [apps, sites]),
+      el("div", { class: "firm-grid" }, [mac, win]),
+      el("p", {}, [save]),
+      result,
+      el("h3", { text: "Firm setup file" }),
+      el("p", {}, [
+        "The file holds your firm's license key and billing system. Put it in the same folder as the OnTime installer before installing, and OnTime sets itself up with it, so no lawyer types the key. Keep it as safe as the key. ",
+        download,
+      ]),
+    ]);
   }
 
   function row(lic, app, x) {
