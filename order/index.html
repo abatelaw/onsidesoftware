@@ -407,156 +407,62 @@ footer .fname { font-family: var(--display); font-weight: 700; font-size: 1.3rem
       <h1 class="big" id="h-pricing">Buy directly from us.</h1>
       <p class="sub">Sold directly at onsidesoftware.com. Prices are in U.S. dollars.</p>
     </div>
-    <!-- OnTime sign-up, drafted 2026-12-13 for launch day (founder: "Add OnTime and the Suite sign-up too"); the link is OnTime's live introductory checkout (7 days free, then $99 per lawyer; staff seats $49 added at checkout). Wording: Price List 2026-11-29, "How prices are advertised". -->
-    <h3 class="ptitle"><span class="wordmark"><img alt="OnTime" width="534" height="119" src="/assets/logos/ontime.png" style="height:40px"><sup aria-hidden="true">&trade;</sup></span></h3>
+    <!-- The order page made minimalist 2026-12-21 (founder: "Minimal information. It should be price and click here to download.
+         The rest should be in links as much as possible off that page"). Everything else is on /order/details/. Checkout links unchanged. -->
     <div class="pgrid two">
       <div class="price pro" style="--c:var(--teal);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)">
-        <h3>OnTime</h3>
+        <h3><span class="wordmark"><img alt="OnTime" width="534" height="119" src="/assets/logos/ontime.png" style="height:30px"><sup aria-hidden="true">&trade;</sup></span></h3>
         <p class="otag">Limited time offer</p>
-        <p class="amt">$99 a month<small>PER LAWYER, FIRST 12 MONTHS &middot; 7 DAYS FREE &middot; MAC AND WINDOWS</small></p>
-        <p class="pterms">Take advantage of this limited-time introductory offer: $99 a month per lawyer for your first 12 months.</p>
-        <ul>
-          <li>Tracks your billable time and writes draft time entries for your review</li>
-          <li>Once you approve them, sends the billable time to your practice management billing software</li>
-          <li>A phone app for iPhone and Android, for calls and meetings away from your desk</li>
-        </ul>
+        <p class="amt">$99 a month<small>PER LAWYER, FIRST 12 MONTHS &middot; THEN $129 &middot; STAFF $49 &middot; 7 DAYS FREE</small></p>
         <a class="btn btn-primary btn-sm" data-trial="ontime" href="https://buy.stripe.com/aFacMZcRfaE493ybEc00007">Free 7 day trial</a>
-        <p class="pfine">Introductory offer for subscribers who sign up by February 28, 2027. We reserve the right to modify or extend the deadline without notice. After 12 months, $129 a month per lawyer, or $99 for firms with four or more lawyers. Staff seats $49 throughout.</p>
       </div>
-      <div class="price" style="--c:var(--teal)">
-        <h3>Lawyers and staff</h3>
-        <p class="amt">$129 a month<small>PER LAWYER &middot; FIRMS WITH FOUR OR MORE LAWYERS: $99</small></p>
-        <p class="pterms">$129 a month per lawyer. Firms with four or more lawyers: $99 a month per lawyer. Each staff member is $49 a month.</p>
-        <ul>
-          <li>Choose the number of lawyers at checkout, and add a staff seat for each staff member whose time OnTime captures</li>
-          <li>Staff who only review and approve entries use OnTime free</li>
-        </ul>
-        <a class="btn btn-ghost btn-sm" href="/ontime/features/">See the key features</a>
-      </div>
-    </div>
-
-    <!-- OnTrac sign-up, drafted 2026-12-13 for launch day (founder: "Yes, draft it"); the link is OnTrac's live Stripe checkout (7 days free, then $79; additional lawyer $49 added at checkout). Staff pricing lives on this page only. -->
-    <h3 class="ptitle"><span class="wordmark"><img alt="OnTrac" width="487" height="122" src="/assets/logos/ontrac.png" style="height:40px"><sup aria-hidden="true">&trade;</sup></span><span>Litigation Case Manager</span></h3>
-    <div class="pgrid two">
       <div class="price pro" style="--c:var(--rust);border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)">
-        <h3>OnTrac</h3>
-        <p class="amt">$79 a month<small>FOR ONE LAWYER &middot; 7 DAYS FREE &middot; MAC AND WINDOWS</small></p>
-        <ul>
-          <li>A Litigation Case Manager (LCM) app that organizes and maps the matters that are critical to your case: discovery, disclosures, disputes, the claims, and the proof</li>
-          <li>Three programs in one app: OnTrialtracker, Doctracker and Filetracker</li>
-          <li>Works in your own folders, and its AI runs on your computer</li>
-        </ul>
+        <h3><span class="wordmark"><img alt="OnTrac" width="487" height="122" src="/assets/logos/ontrac.png" style="height:30px"><sup aria-hidden="true">&trade;</sup></span></h3>
+        <p class="amt">$79 a month<small>ONE LAWYER &middot; EACH ADDITIONAL $49 &middot; STAFF FREE &middot; 7 DAYS FREE</small></p>
         <a class="btn btn-primary btn-sm" data-trial="ontrac" href="https://buy.stripe.com/bJebIVcRf4fGdjObEc00005">Free 7 day trial</a>
       </div>
-      <div class="price" style="--c:var(--rust)">
-        <h3>More lawyers, and staff</h3>
-        <p class="amt">$49 a month<small>EACH ADDITIONAL LAWYER &middot; STAFF USE IT FREE</small></p>
-        <ul>
-          <li>Add each additional lawyer at checkout</li>
-          <li>Paralegals and staff use OnTrac free and can enter rows too</li>
-        </ul>
-        <a class="btn btn-ghost btn-sm" href="/ontrac/features/">See the key features</a>
-      </div>
     </div>
-    <p class="pnote">$79 a month. Each additional lawyer $49. Staff use it free.</p>
 
-    <!-- OnSide Suite sign-up, drafted 2026-12-13 for launch day; the link is the Suite's live introductory checkout (7 days free, then $139 per lawyer, or $129 at four or more; staff seats $49 added at checkout). -->
-    <div class="suite" id="suite" style="margin:64px auto 0;max-width:52rem">
+    <div class="suite" id="suite" style="margin:28px auto 0;max-width:52rem">
       <div class="suite-text">
         <p class="eyebrow">Bundle &middot; All three apps and OnTrial</p>
         <h3>OnSide Suite</h3>
         <p class="suite-tag">Track it. File it. Bill it.</p>
-        <p>All three apps and the OnTrial Notebook, Professional edition, for $159 a month per lawyer. Firms with four or more lawyers: $129 a month per lawyer. OnFile filings $6 each. Each OnTime staff member is $49 a month.</p>
       </div>
       <div class="suite-buy">
         <div class="suite-logos"><span class="wordmark"><img alt="OnTime" width="534" height="119" src="/assets/logos/ontime.png" style="height:24px"><sup aria-hidden="true">&trade;</sup></span><span class="wordmark"><img alt="OnTrac" width="487" height="122" src="/assets/logos/ontrac.png" style="height:24px"><sup aria-hidden="true">&trade;</sup></span><span class="wordmark"><img alt="OnFile" width="449" height="124" src="/assets/logos/onfile.png" style="height:24px"><sup aria-hidden="true">&trade;</sup></span><span class="wordmark"><img alt="OnTrial" width="507" height="119" src="/assets/logos/ontrial.png" style="height:24px"><sup aria-hidden="true">&trade;</sup></span></div>
         <p class="otag">Limited time offer</p>
-        <p class="amt">$139 a month<small>PER LAWYER, FIRST 12 MONTHS &middot; 7 DAYS FREE &middot; MAC AND WINDOWS</small></p>
-        <p class="pterms">Take advantage of this limited-time introductory offer: $139 a month per lawyer for your first 12 months.</p>
+        <p class="amt">$139 a month<small>PER LAWYER, FIRST 12 MONTHS &middot; THEN $159 &middot; 7 DAYS FREE</small></p>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/28E14h18x27ybbG5fO00008">Free 7 day trial</a>
-        <p class="pfine">Introductory offer for subscribers who sign up by February 28, 2027. We reserve the right to modify or extend the deadline without notice. After 12 months, $159 a month per lawyer, or $129 for firms with four or more lawyers, who pay $129 from the start. The OnTrial Notebook, Professional edition, comes with your first paid month, and you keep it if you cancel.</p>
       </div>
     </div>
-    <p class="pnote">OnTime, OnTrac and the OnSide Suite each start with a 7-day free trial. A card is needed at sign-up; cancel during the trial and you pay nothing. One free trial per app per firm, plus one for the Suite. OnFile filings are $6 each and are not part of the trial. Billed monthly, with no annual plan or contract. All sales are final: cancelling stops future charges, and the subscription runs to the end of the month already paid. Your license key comes by email, with the link to download the app for Mac or Windows. See the <a href="/terms/">Terms of Service</a> and the <a href="#requirements">system requirements</a>.</p>
+
     <h3 class="ptitle"><span class="wordmark"><img alt="OnTrial" width="507" height="119" src="/assets/logos/ontrial.png" style="height:40px"><sup aria-hidden="true">&trade;</sup></span><span>Notebook editions</span></h3>
     <div class="pgrid two">
       <div class="price" style="--c:var(--silver)">
         <h3>Standard</h3>
         <p class="amt">$99<small>ONE-TIME PURCHASE &middot; ONE LICENSE PER LAWYER</small></p>
-        <ul>
-          <li>The Federal Rules of Evidence and Civil Procedure, with a blank for your state&rsquo;s rule beside each</li>
-          <li>10 witnesses, 6 claims, 85 of your exhibits and 51 of the other side&rsquo;s, 5 trial days</li>
-          <li>Bookmarks, sticky notes, and a case name that fills every page</li>
-          <li>Dictate into any field instead of typing, on iPad, Mac or Windows</li>
-          <li>Pages locked, so the notebook stays in order</li>
-        </ul>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/4gM28l04tcMc2FacIg00000">Buy Standard</a>
       </div>
       <div class="price pro" style="--c:var(--wine)">
         <h3>Professional</h3>
         <p class="amt">$179<small>ONE-TIME PURCHASE &middot; INCLUDES THE HEARING NOTEBOOK AND ONE STATE</small></p>
-        <ul>
-          <li>Everything in Standard, with room for a bigger trial: 20 witnesses, 10 claims and 10 defenses, 170 of your exhibits and 102 of the other side&rsquo;s, 10 trial days</li>
-          <li>Your state&rsquo;s rules filled in, with notes where your state differs: Arizona, California, Colorado, Florida, Georgia, Illinois, Massachusetts, Nevada, New Jersey, New York, Ohio, Pennsylvania, Texas, Utah or Washington; more states can be added</li>
-          <li>Add your own pages; print any list</li>
-          <li>OnTrial Export: exhibit lists, witness list, deposition designations and a proof gap report in Word and Excel</li>
-          <li>Includes the OnTrial Hearing Notebook</li>
-        </ul>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/00waER8AZ6nO5Rm9w400001">Buy Professional</a>
       </div>
     </div>
     <div class="pgrid two">
       <div class="price" style="--c:var(--wine)">
         <h3>Hearing Notebook</h3>
-        <p class="amt">$69<small>ONE-TIME PURCHASE &middot; SOLD ON ITS OWN</small></p>
-        <ul>
-          <li>For motions and evidentiary hearings: a Speaking Outline you argue from, with your preparation outline, sources, authorities, rebuttal and the record behind it</li>
-          <li>Included with the Professional edition</li>
-        </ul>
+        <p class="amt">$69<small>ONE-TIME PURCHASE</small></p>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/14A6oB18xaE493ybEc00003">Buy the Hearing Notebook</a>
       </div>
       <div class="price" style="--c:var(--wine)">
         <h3>Additional state</h3>
         <p class="amt">$29 each<small>ONE-TIME PURCHASE &middot; PROFESSIONAL EDITION ONLY</small></p>
-        <ul>
-          <li>Another state&rsquo;s rules filled in beside the federal rules, from the states listed above</li>
-          <li>Professional already includes one state</li>
-        </ul>
         <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/7sY8wJ4kJ13u5Rm6jS00002">Add a state</a>
       </div>
     </div>
-    <p class="pnote">After you order, we email your licensed copy, made out to the lawyer you name. OnTrial runs in the free Adobe Acrobat Reader on Mac or Windows and in the free PDF Viewer by Nutrient on the iPad; no paid app or upgrade is needed. One license per lawyer. All sales are final. Own Standard and want Professional? Upgrade at any time by paying the $80 difference: email <a href="mailto:support@onsidesoftware.com">support@onsidesoftware.com</a>. See the <a href="/terms/">Terms of Service</a>. Verify a copy at <a href="/verify/">onsidesoftware.com/verify</a>. OnTrial is a reference and organizing tool, not legal advice; check every rule against current official sources.</p>
-    <h3 class="ptitle" id="requirements" style="scroll-margin-top:90px"><span>System requirements</span></h3>
-    <div class="pgrid two">
-      <div class="price" style="--c:var(--silver)">
-        <h3>OnTime and OnTrac on a Mac</h3>
-        <ul><li>macOS 14 Sonoma or later, on a Mac with Apple silicon or an Intel processor</li><li>OnTime and OnTrac: at least 16 GB of memory (RAM)</li><li>For OnTime&rsquo;s and OnTrac&rsquo;s AI: about 3 GB of free disk space, once for both apps; OnTrac downloads about 2.5 GB of it the first time it starts, unless OnTime is already installed. On an Intel processor, OnTime&rsquo;s descriptions take longer to draft</li></ul>
-      </div>
-      <div class="price" style="--c:var(--silver)">
-        <h3>OnTime and OnTrac on Windows</h3>
-        <ul><li>Windows 11 or Windows 10, 64-bit, on an Intel or AMD (x64) or an ARM64 processor</li><li>Microsoft Edge WebView2: part of Windows 11; on Windows 10 the installer downloads it if it is missing</li><li>Installs for your own Windows account, with no administrator</li><li>OnTime and OnTrac: at least 16 GB of memory (RAM)</li><li>For OnTime&rsquo;s and OnTrac&rsquo;s AI: about 3 GB of free disk space, once for both apps; OnTrac downloads about 2.5 GB of it the first time it starts, unless OnTime is already installed</li></ul>
-      </div>
-    </div>
-    <div class="pgrid two">
-      <div class="price" style="--c:var(--silver)">
-        <h3>OnTrac</h3>
-        <ul><li>Microsoft Word and Excel from Microsoft 365: Word and Excel for Mac, or the Word and Excel desktop apps for Windows (not Word and Excel for the web)</li></ul>
-      </div>
-      <div class="price" style="--c:var(--silver)">
-        <h3>OnTime phone app</h3>
-        <ul><li>An iPhone with iOS 17 or later</li><li>An Android phone with Android 13 or later</li></ul>
-      </div>
-    </div>
-    <div class="pgrid two">
-      <div class="price" style="--c:var(--wine)">
-        <h3>OnTrial Notebook</h3>
-        <ul><li>The free Adobe Acrobat Reader on Mac or Windows</li><li>The free PDF Viewer by Nutrient on the iPad; no paid app or upgrade is needed</li></ul>
-      </div>
-      <div class="price" style="--c:var(--silver)">
-        <h3>OnFile</h3>
-        <ul><li>Google Chrome or Microsoft Edge, on a Mac or Windows computer</li><li>Added from the <a href="https://chromewebstore.google.com/detail/onfile/mmknhickbonfefjbgngfgopfieflgpda">Chrome Web Store</a></li></ul>
-      </div>
-    </div>
+    <p class="pnote"><a href="/order/details/#trial">Trials and billing</a> &middot; <a href="/order/details/#offers">Introductory offers</a> &middot; <a href="/order/details/#ontrial">The OnTrial Notebook</a> &middot; <a href="/order/details/#requirements">System requirements</a> &middot; <a href="/terms/">Terms</a></p>
   </div>
 </section>
 </main>
