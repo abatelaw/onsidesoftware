@@ -1,0 +1,22 @@
+/* The firm page (/ontime/firm/): seat management for a firm's administrator. Wider than a policy page, for the table. */
+.firm-page .inner { max-width: 64rem; }
+.firm-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; color: var(--muted); }
+.firm-link { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.firm-license { margin: 28px 0 8px; }
+.firm-license h2 { margin: 0 0 4px; }
+.firm-license .firm-meta { color: var(--muted); margin: 0 0 16px; }
+.firm-app h3 { font-family: var(--display); font-size: 1.1rem; margin: 20px 0 6px; }
+.firm-app .firm-count { margin: 0 0 10px; }
+.firm-app .firm-over { color: var(--bad); }
+.firm-table-wrap { overflow-x: auto; max-width: 100%; }
+table.firm-seats { border-collapse: collapse; width: 100%; min-width: 52rem; font-size: 0.95rem; }
+table.firm-seats th { text-align: left; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+table.firm-seats td { padding: 8px; white-space: nowrap; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+table.firm-seats tr.released td { color: var(--muted); }
+table.firm-seats .code { font-family: var(--mono); }
+.firm-name { display: flex; gap: 6px; }
+.firm-name input { font: inherit; font-size: 0.95rem; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); color: var(--fg); width: 11rem; }
+table.firm-seats button { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--field); color: var(--fg); cursor: pointer; white-space: nowrap; }
+table.firm-seats button.firm-release { border-color: var(--bad); color: var(--bad); }
+table.firm-seats button:disabled { opacity: 0.5; cursor: default; }
+.firm-status-released { color: var(--bad); font-weight: 500; }
