@@ -1,0 +1,33 @@
+/* The OnTrial state picker's window (assets/state-picker.js). Its own colors, so it looks the same on the order page and the OnTrial page. */
+.sp { --f: #0b0f14; --m: #3d4552; --l: #b9c0cb; --g: #ffffff; --h: #f4e8ed; --w: #7a2e4a;
+  width: min(33rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--l); border-radius: 6px; background: var(--g); color: var(--f);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.5; overflow: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sp { --f: #f2f5f8; --m: #b5bfce; --l: #4a586a; --g: #18222e; --h: #3b2430; --w: #e0a3ba; } }
+:root[data-theme="dark"] .sp { --f: #f2f5f8; --m: #b5bfce; --l: #4a586a; --g: #18222e; --h: #3b2430; --w: #e0a3ba; }
+.sp::backdrop { background: rgba(11, 15, 20, .55); }
+.sp-in { display: grid; gap: 16px; padding: 28px; border-top: 3px solid var(--w); min-height: 22rem; align-content: start; }
+.sp h2 { margin: 0; font-family: "Libre Caslon Text", Georgia, serif; font-size: 1.35rem; line-height: 1.25; color: inherit; }
+.sp p { margin: 0; color: inherit; }
+.sp .sp-note { font-size: .92rem; color: var(--m); }
+.sp-rows { display: grid; gap: 14px; } .sp-rows:empty { display: none; }
+.sp-row { display: grid; gap: 6px; } .sp-row label { font-weight: 500; }
+.sp-line { display: flex; gap: 12px; align-items: center; } .sp-line .sp-combo { flex: 1; }
+.sp-combo { position: relative; }
+.sp-combo input { box-sizing: border-box; width: 100%; height: 46px; padding: 0 46px 0 14px; font: inherit; color: var(--f); background: var(--g); border: 1px solid var(--l); border-radius: 6px; }
+.sp-combo input::placeholder { color: var(--m); opacity: 1; }
+.sp-combo input[aria-invalid] { border-color: #c0392b; }
+.sp button:focus-visible, .sp-combo input:focus-visible { outline: 3px solid var(--w); outline-offset: 1px; }
+.sp-arrow { position: absolute; top: 1px; right: 1px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--f); }
+.sp-arrow::before { content: ""; display: block; width: 8px; height: 8px; margin: -4px auto 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sp-combo ul { position: absolute; z-index: 2; left: 0; right: 0; top: 50px; margin: 0; padding: 4px; list-style: none; max-height: 232px; overflow: auto; background: var(--g); border: 1px solid var(--l); border-radius: 6px; box-shadow: 0 8px 24px rgba(11, 15, 20, .18); }
+.sp-combo li { padding: 9px 10px; border-radius: 4px; cursor: pointer; } .sp-combo li[aria-selected="true"], .sp-combo li:hover { background: var(--h); }
+.sp-combo li.sp-none { color: var(--m); cursor: default; background: none; }
+.sp-more, .sp-remove, .sp-cancel { font: inherit; padding: 8px 0; min-height: 44px; border: 0; background: none; color: var(--w); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.sp [hidden] { display: none; }
+.sp-total { font-weight: 600; padding-top: 14px; border-top: 1px solid var(--l); }
+.sp .sp-problem { color: #b3261e; } .sp .sp-problem:empty { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sp .sp-problem { color: #ff9d94; } }
+:root[data-theme="dark"] .sp .sp-problem { color: #ff9d94; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.sp .sp-go { background: #2b3240; color: #fff; border: 1px solid #6b7688; border-radius: 6px; padding: 14px 22px; font: inherit; font-weight: 500; line-height: 1; cursor: pointer; }
+.sp .sp-go:disabled { opacity: .7; cursor: default; }
