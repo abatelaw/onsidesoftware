@@ -47,6 +47,13 @@
 @media (max-width: 760px) { .al-card { grid-template-columns: 1fr; padding: 24px 22px 24px 28px; } .al-card h2 { font-size: 1.35rem; } .al-name { gap: 14px; } .al-name .icon { width: 56px; height: 56px; border-radius: 13px; } .al-card .shot { justify-self: center; width: 180px; max-width: 62%; } .al-soon { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/social.css">
+<style>
+/* The official Google Play badge. Google's file carries its own clear space (41 of 250 px on each side), so it is drawn larger and
+   pulled in by that much. The App Store badge joins it when Apple approves the iPhone app. */
+.ot-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 14px 0 0 !important; }
+.ot-stores a { display: block; line-height: 0; border-radius: 9px; }
+.ot-stores img { height: 68.5px; width: auto; margin: -11.25px; }
+</style>
 </head>
 <body class="quiet-page">
 <header class="top">
@@ -80,6 +87,7 @@
           </div>
         </div>
         <p class="l">Two buttons, Add Call and Add Meeting, for time away from your desk. It pairs with OnTime on your Mac or Windows computer, and your calls and meetings join your daily review. Free with your OnTime subscription.</p>
+        <p class="ot-stores" style="margin-bottom:18px !important"><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.ontime.phone"><img src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get OnTime for Lawyers on Google Play"></a></p>
         <a class="btn btn-sm" href="/ontime/">Learn more about OnTime</a>
       </div>
       <img class="shot" src="/assets/product/ontime-phone-home.png" alt="The OnTime phone app&rsquo;s home screen, with two buttons: Add Call and Add Meeting" width="460" height="1000" loading="lazy">
