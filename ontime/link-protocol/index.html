@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OnTime Link Protocol, version 1 | OnSide Software</title>
+<!-- A public technical description, open to anyone. Deliberately not linked from the site's menus or listed in
+     sitemap.xml, but never blocked: do not add noindex, a robots.txt rule or a sign-in, and do not remove or move it. -->
+<link rel="canonical" href="https://www.onsidesoftware.com/ontime/link-protocol/">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png?v=2">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site-quiet.css">
+<style>
+.doc pre{overflow-x:auto;padding:14px 16px;background:#f5f6f8;border:1px solid #dde1e7;font-size:14px;line-height:1.5}
+.doc code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+.doc pre code{font-size:inherit;overflow-wrap:normal}
+.doc .tw{overflow-x:auto;margin:1em 0}
+.doc table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+.doc th,.doc td{border:1px solid #dde1e7;padding:8px 10px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body class="quiet-page">
+<div class="hero"><div class="inner">
+  <header>
+    <a href="/"><span class="tmlogo"><img class="logo" alt="OnSide Software" width="1254" height="523" src="/logo.svg"><sup class="tmark" aria-hidden="true">&trade;</sup></span></a>
+    <nav class="site" aria-label="Site"><a href="/">Home</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/verify/">Verify a copy</a></nav>
+  </header>
+  <h1>The OnTime Link Protocol, version 1</h1>
+  <p class="lede">A technical description, for programmers and security reviewers.</p><div class="meta">Published by OnSide Software, Inc., December 22, 2026</div>
+</div></div>
+<div class="ribbon" aria-hidden="true"></div>
+<main><div class="inner doc">
+<p>This page describes how the OnTime phone app and OnTime for Mac and Windows pair with each other and exchange encrypted messages. It also describes how OnTime encrypts what it keeps. It is complete enough to write a compatible program.</p>
+<p><strong>Permission.</strong> Anyone may read, copy and share this description, and may implement the protocol it describes, without charge and without asking OnSide. This permission does not cover OnSide's software, names or logos.</p>
+<h2>1. What it uses</h2>
+<p>All of the cryptography is published by others:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Algorithm</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key agreement</td>
+<td>X25519</td>
+<td>RFC 7748</td>
+</tr>
+<tr>
+<td>Key derivation</td>
+<td>HKDF with SHA-256</td>
+<td>RFC 5869</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>ChaCha20-Poly1305, 256-bit key, 96-bit nonce, 128-bit tag</td>
+<td>RFC 8439</td>
+</tr>
+<tr>
+<td>Text form of bytes</td>
+<td>base64url without padding, written <code>b64u()</code> here</td>
+<td>RFC 4648, section 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>a || b</code> means the bytes of <code>a</code> followed by the bytes of <code>b</code>. Quoted labels are ASCII, without the quotation marks. Messages are JSON in UTF-8.</p>
+<p><code>HKDF(salt, ikm, info, n)</code> is HKDF-SHA256 extract and expand, giving <code>n</code> bytes. An empty salt is 32 zero bytes, as RFC 5869 provides.</p>
+<h2>2. The parties</h2>
+<ul>
+<li><strong>The computer</strong> has a long-term X25519 key pair.</li>
+<li><strong>The phone</strong> makes a new X25519 key pair for each pairing.</li>
+<li><strong>The relay</strong> is a web service that holds sealed messages in named mailboxes until they are collected. It is never given a key.</li>
+</ul>
+<h2>3. Sealing a message</h2>
+<p><code>seal(key, label, plaintext)</code>:</p>
+<ol>
+<li>Take 12 random bytes as the nonce.</li>
+<li>Encrypt <code>plaintext</code> with ChaCha20-Poly1305 under <code>key</code> and the nonce, with <code>label</code> as the additional authenticated data.</li>
+<li>The result is <code>nonce || ciphertext || tag</code>.</li>
+</ol>
+<p>To open a message, do the reverse, and refuse it if the tag does not verify. The label states what kind of message it is, so one kind cannot be passed off as another.</p>
+<h2>4. The pairing link</h2>
+<p>The computer makes a 32-byte random secret, <code>S</code>, for this pairing, and shows a QR code of this link:</p>
+<pre class="highlight"><code>https://www.onsidesoftware.com/ontime/pair/#v=1&amp;relay=R&amp;name=N&amp;key=K&amp;secret=T</code></pre>
+<ul>
+<li><code>R</code>: the relay's address, percent-encoded. It must be https.</li>
+<li><code>N</code>: the computer's name, percent-encoded.</li>
+<li><code>K</code>: <code>b64u(the computer's public key)</code>.</li>
+<li><code>T</code>: <code>b64u(S)</code>.</li>
+</ul>
+<p>The fields follow <code>#</code>, so a web browser does not send them to the website.</p>
+<h2>5. Keys and mailboxes</h2>
+<p>Two mailboxes, used only for pairing, come from the secret alone:</p>
+<pre class="highlight"><code>request mailbox = b64u(HKDF("", S, "OnTime pairing request mailbox v1", 16))
+reply mailbox   = b64u(HKDF("", S, "OnTime pairing reply mailbox v1", 16))</code></pre>
+<p>Each side computes the X25519 shared value <code>Z</code> from its own private key and the other's public key. If <code>Z</code> is all zeros, it stops. Otherwise:</p>
+<pre class="highlight"><code>pairing key          = HKDF(S, Z, "OnTime pairing key v1", 32)
+link key             = HKDF(S, Z, "OnTime link key v1", 32)
+mailbox to computer  = b64u(HKDF(S, Z, "OnTime mailbox to computer v1", 16))
+mailbox to phone     = b64u(HKDF(S, Z, "OnTime mailbox to phone v1", 16))</code></pre>
+<p><code>S</code> is the salt, and <code>Z</code> is the input key material.</p>
+<h2>6. Pairing</h2>
+<ol>
+<li>
+<p><strong>Request.</strong> After the user agrees, the phone leaves this in the request mailbox, where <code>P</code> is its 32-byte public key:</p>
+<pre class="highlight"><code>b64u(P || seal(pairing key, "OnTime pairing request v1" || P, {"device":"iPhone"}))</code></pre>
+<p><code>device</code> is the phone's description.</p>
+</li>
+<li>
+<p><strong>Reply.</strong> The computer reads <code>P</code>, derives the keys and opens the request. It opens only if the sender knew <code>S</code>. The computer then leaves this in the reply mailbox:</p>
+<pre class="highlight"><code>b64u(seal(pairing key, "OnTime pairing reply v1", {"computer":"Sample Mac"}))</code></pre>
+</li>
+<li>
+<p>Both sides keep the link key and the two lasting mailbox names. The pairing key is not used again.</p>
+</li>
+</ol>
+<h2>7. Messages after pairing</h2>
+<p>Each message is <code>b64u(seal(link key, label, JSON))</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Label</th>
+<th>Mailbox</th>
+<th>JSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry</td>
+<td><code>OnTime entry v1</code></td>
+<td>to computer</td>
+<td><code>{"v":1,"entry":{"id","kind","matter_id","client","matter_label","date","minutes","note","created_at"}}</code></td>
+</tr>
+<tr>
+<td>Receipt</td>
+<td><code>OnTime receipt v1</code></td>
+<td>to phone</td>
+<td><code>{"v":1,"received":[entry ids]}</code></td>
+</tr>
+<tr>
+<td>Matter list</td>
+<td><code>OnTime matter list v1</code></td>
+<td>to phone</td>
+<td><code>{"v":1,"sent_at":seconds since 1970,"matters":[{"id","client","number","name","active"}]}</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>kind</code> is <code>call</code> or <code>meeting</code>. <code>minutes</code> is a whole number from 1 to 1,440. Dates are ISO 8601. A note has at most 2,000 characters.</li>
+<li>The computer keeps the id of every entry it has received and ignores a repeat.</li>
+<li>The phone keeps an entry until a receipt names it, and keeps only the newest matter list.</li>
+</ul>
+<h2>8. The relay</h2>
+<p>All requests go over https. The address of a mailbox is <code>/v1/mailboxes/{mailbox}/messages</code>.</p>
+<ul>
+<li><code>PUT {address}/{message id}</code> with <code>{"body":"..."}</code> leaves a message. An entry uses its own id as the message id; other messages use <code>b64u(16 random bytes)</code>.</li>
+<li><code>GET {address}</code> returns <code>{"messages":[{"id","body"}]}</code>.</li>
+<li><code>DELETE {address}/{message id}</code> removes a message. The receiving side does this once it has saved the message.</li>
+</ul>
+<p>A body may have at most 524,288 characters. Messages not collected are deleted after 30 days.</p>
+<h2>9. What it protects, and its limits</h2>
+<p><strong>It protects</strong> the content of entries, receipts and matter lists from the relay and from anyone watching the network. An altered message does not open.</p>
+<p><strong>Its limits:</strong></p>
+<ul>
+<li>Anyone who sees the QR code before the phone pairs could pair in its place. The code should be shown only to the person pairing.</li>
+<li>The link key does not change during a pairing. Someone who obtained it could open messages sealed with it, including earlier ones they had recorded. Pairing again makes a new key.</li>
+<li>The relay can see mailbox names, the size and time of messages, and the network address of the device that connects. It could delay or withhold a message, but not read or alter one unnoticed.</li>
+</ul>
+<h2>10. What OnTime encrypts on the device</h2>
+<p><strong>OnTime for Mac and Windows.</strong> Each record is one line: standard base64 of <code>nonce || ciphertext || tag</code>, using ChaCha20-Poly1305 with a random 12-byte nonce and no additional authenticated data. The 32-byte random key is kept in the Mac's Keychain or in Windows Credential Manager.</p>
+<p>Backups are copies of those files. If the user sets a backup password, the backup also holds the record key, encrypted in the same line form under a key made from the password with PBKDF2-HMAC-SHA256 (RFC 8018), a 16-byte random salt and 600,000 rounds.</p>
+<p><strong>The Android app</strong> encrypts its saved files with AES-256-GCM, using a key held in the Android Keystore. <strong>The iPhone app</strong> uses the iPhone's own Keychain and file protection.</p>
+<h2>11. Test values</h2>
+<p>With the computer's private key as 32 bytes of <code>01</code>, the phone's private key as 32 bytes of <code>02</code>, and <code>S</code> as 32 bytes of <code>03</code>:</p>
+<pre class="highlight"><code>computer public key   pOCSkrZRwni5dyxWn1-puxPZBrRqtoyd-dwrRAn4ogk
+phone public key      zo060cy2M-x7cMF4FKXHbs0CloUFDTRHRboFhw5YfVk
+request mailbox       7oZGMBHqozW9mkk2uG1yvw
+reply mailbox         CVuWm6xJNCxTeXcjw4FM7w
+pairing key           NqRpTSBVUK-hJLPdU7BL0hu8eVfwCKtTxTEVuPr6-oY
+link key              ckpoJLmAiACAxq7Zsy0s_5Te6pDbsQy0dP4E18eWogg
+mailbox to computer   NKl9shmimn27MUa93oViPA
+mailbox to phone      ZHO6EgJ5MitBvSkXEAPp7g</code></pre>
+<p>Questions: <a href="mailto:support@onsidesoftware.com">support@onsidesoftware.com</a></p>
+</div></main>
+<div class="ribbon" aria-hidden="true"></div>
+<footer><div class="inner"><span>&copy; 2026 OnSide Software, Inc. All rights reserved. OnSide&trade;, OnTime&trade;, OnTrac&trade;, OnFile&trade; and OnTrial&trade; are trademarks of OnSide Software, Inc.</span><span><a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/verify/">Verify a copy</a> &middot; <a href="/ontime/firm/">Manage OnTime seats</a> &middot; <a href="https://billing.stripe.com/p/login/4gM28l04tcMc2FacIg00000">Manage billing or cancel</a></span></div></footer>
+</body>
+</html>
