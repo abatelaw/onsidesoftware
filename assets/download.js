@@ -14,7 +14,7 @@
   "use strict";
   var APPS = { ontime: 1, ontrac: 1 };
   var LABELS = { mac: "Mac", windows: "Windows", windows_arm64: "Windows on ARM" };
-  var NOTE = "Your download starts, and the trial sign-up opens in a new tab. A card is needed; cancel during the 7 days and you pay nothing.";
+  var NOTE = "Your download starts, and the trial sign-up opens in a new tab. No card is needed; to keep the app after 7 days, add one before the trial ends.";
   var CSS =
     ".trial-pick{position:relative;display:inline-flex;max-width:100%}" +
     ".trial-pick>.btn[aria-expanded]::after{content:\"\\25BE\";margin-left:8px;font-size:.85em}" +
