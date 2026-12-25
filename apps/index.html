@@ -49,10 +49,12 @@
 <link rel="stylesheet" href="/assets/social.css">
 <style>
 /* The official Google Play badge. Google's file carries its own clear space (41 of 250 px on each side), so it is drawn larger and
-   pulled in by that much. The App Store badge joins it when Apple approves the iPhone app. */
+   pulled in by that much. Apple's has none, so it is drawn at the height Google's
+   shows, 46 px. Apple approved the iPhone app on December 24, 2026. */
 .ot-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 14px 0 0 !important; }
 .ot-stores a { display: block; line-height: 0; border-radius: 9px; }
 .ot-stores img { height: 68.5px; width: auto; margin: -11.25px; }
+.ot-stores img.as { height: 46px; margin: 0; }
 </style>
 </head>
 <body class="quiet-page">
@@ -87,7 +89,7 @@
           </div>
         </div>
         <p class="l">Two buttons, Add Call and Add Meeting, for time away from your desk. It pairs with OnTime on your Mac or Windows computer, and your calls and meetings join your daily review. Free with your OnTime subscription.</p>
-        <p class="ot-stores" style="margin-bottom:18px !important"><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.ontime.phone"><img src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get OnTime for Lawyers on Google Play"></a></p>
+        <p class="ot-stores" style="margin-bottom:18px !important"><a href="https://apps.apple.com/app/id6837625818"><img class="as" src="/assets/apps/badges/app-store.svg" width="135" height="40" alt="Download OnTime for Lawyers on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.ontime.phone"><img src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get OnTime for Lawyers on Google Play"></a></p>
         <a class="btn btn-sm" href="/ontime/">Learn more about OnTime</a>
       </div>
       <img class="shot" src="/assets/product/ontime-phone-home.png" alt="The OnTime phone app&rsquo;s home screen, with two buttons: Add Call and Add Meeting" width="460" height="1000" loading="lazy">

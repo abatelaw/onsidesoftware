@@ -20,10 +20,12 @@
 <link rel="stylesheet" href="/assets/social.css">
 <style>
 /* The official Google Play badge. Google's file carries its own clear space (41 of 250 px on each side), so it is drawn larger and
-   pulled in by that much. The App Store badge joins it when Apple approves the iPhone app. */
+   pulled in by that much. Apple's has none, so it is drawn at the height Google's
+   shows, 46 px. Apple approved the iPhone app on December 24, 2026. */
 .ot-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 14px 0 0 !important; }
 .ot-stores a { display: block; line-height: 0; border-radius: 9px; }
 .ot-stores img { height: 68.5px; width: auto; margin: -11.25px; }
+.ot-stores img.as { height: 46px; margin: 0; }
 </style>
 </head>
 <body class="quiet-page">
@@ -47,7 +49,7 @@
     <div class="pp-open-r">
       <p class="pp-open-l">This code pairs the OnTime phone app with OnTime on your computer. When the app is on this phone, the code opens it directly.</p>
       <p class="pp-open-l" style="margin-top:1em">Install the OnTime app on this phone, then point the camera at the code on your computer again. If the app is installed and this page still opened, open the app once, then try again. A code works once, for a few minutes; your computer can show a new one at any time.</p>
-      <p class="ot-stores"><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.ontime.phone"><img src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get OnTime for Lawyers on Google Play"></a></p>
+      <p class="ot-stores"><a href="https://apps.apple.com/app/id6837625818"><img class="as" src="/assets/apps/badges/app-store.svg" width="135" height="40" alt="Download OnTime for Lawyers on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.onsidesoftware.ontime.phone"><img src="/assets/apps/badges/google-play.png" width="646" height="250" alt="Get OnTime for Lawyers on Google Play"></a></p>
     </div>
   </div>
 </section>
@@ -62,7 +64,7 @@
       <div><h4>Resources</h4><ul><li><a href="/order/">Order</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/news/">Launch News</a></li><li><a href="/verify/">Verify a copy</a></li><li><a href="/ontime/firm/">Manage OnTime seats</a></li><li><a href="https://billing.stripe.com/p/login/4gM28l04tcMc2FacIg00000">Manage billing or cancel</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about/">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/#support">Support</a></li><li><a href="/apps/">Phone apps</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
     </div>
-    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. OnSide&trade;, OnTime&trade;, OnTrac&trade;, OnFile&trade; and OnTrial&trade; are trademarks of OnSide Software, Inc. Clio, MyCase, PracticePanther, Word, Excel and Claude are trademarks of their owners.</p>
+    <p class="fine">&copy; 2026 OnSide Software, Inc. All rights reserved. OnSide&trade;, OnTime&trade;, OnTrac&trade;, OnFile&trade; and OnTrial&trade; are trademarks of OnSide Software, Inc. Clio, MyCase, PracticePanther, Word, Excel, iPhone, App Store, Android, Google Play and Claude are trademarks of their owners.</p>
   </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
