@@ -1,6 +1,6 @@
 /* The OnTrial state picker (2026-12-22), on the order page and the OnTrial page.
 
-   "Buy Professional" and "Add a state" open it: the buyer picks a primary state (Professional) and any number of added
+   "Buy Professional", "Buy Professional Plus" and "Add a state" open it: the buyer picks a primary state (the two Professionals) and any number of added
    states, sees the total, and goes to one Stripe checkout for the whole order. The states come from OnSide's checkout
    service (onside-checkout, src/states.ts), which also makes the checkout. If the service or this script does not
    answer, the button's own link opens the Stripe page it always did.
@@ -10,7 +10,7 @@
   "use strict";
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = LOCAL ? "http://127.0.0.1:8788" : "https://checkout.onsidesoftware.com";
-  var PRO = 179, STATE = 29, n = 0;
+  var PRICES = { professional: 179, plus: 199 }, STATE = 29, n = 0;
 
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -90,8 +90,8 @@
   }
 
   function dialog(kind, states, link) {
-    var pro = kind === "professional", rows = [], first = null;
-    var title = el("h2", { id: "sp-title", text: pro ? "OnTrial Professional: choose your state" : "Add states to OnTrial Professional" });
+    var pro = kind !== "states", PRO = PRICES[kind], name = kind === "plus" ? "Professional Plus" : "Professional", rows = [], first = null;
+    var title = el("h2", { id: "sp-title", text: pro ? "OnTrial " + name + ": choose your state" : "Add states to OnTrial Professional" });
     var rowsBox = el("div", { "class": "sp-rows" });
     var more = el("button", { type: "button", "class": "sp-more", text: pro ? "+ Add another state ($" + STATE + ")" : "+ Add another state" });
     var total = el("p", { "class": "sp-total", "aria-live": "polite" });
@@ -109,7 +109,7 @@
     function added() { return rows.map(function (r) { return r.combo.get(); }).filter(Boolean); }
     function changed() {
       var k = added().length;
-      total.textContent = "Total: $" + ((pro ? PRO : 0) + k * STATE) + (pro ? " (Professional $" + PRO + (k ? " + " + k + " added state" + (k > 1 ? "s" : "") + " $" + k * STATE : "") + ")" : k ? " (" + k + " state" + (k > 1 ? "s" : "") + ")" : "");
+      total.textContent = "Total: $" + ((pro ? PRO : 0) + k * STATE) + (pro ? " (" + name + " $" + PRO + (k ? " + " + k + " added state" + (k > 1 ? "s" : "") + " $" + k * STATE : "") + ")" : k ? " (" + k + " state" + (k > 1 ? "s" : "") + ")" : "");
       if (!pro) rows.forEach(function (r) { r.remove.hidden = rows.length < 2; });
       more.hidden = rows.length + (pro ? 1 : 0) >= states.length;
       problem.textContent = "";
@@ -133,7 +133,7 @@
       parts.push(el("div", { "class": "sp-row" }, [el("label", { "for": first.id, text: "Primary state (included)" }), first.box]));
       parts.push(el("p", { "class": "sp-note", text: "Your primary state's rules fill in the \u201cYour state\u201d blanks throughout the Notebook. Each added state comes as its own reference section." }));
     } else {
-      parts.push(el("p", { "class": "sp-note", text: "For lawyers who already have the Professional edition. Each added state comes as its own reference section." }));
+      parts.push(el("p", { "class": "sp-note", text: "For lawyers who already have Professional or Professional Plus. Each added state comes as its own reference section." }));
     }
     parts.push(rowsBox, more, total, problem, el("div", { "class": "sp-actions" }, [go, cancel]));
     var d = el("dialog", { "class": "sp", "aria-labelledby": "sp-title" }, [el("div", { "class": "sp-in" }, parts)]);
@@ -145,7 +145,7 @@
       if (pro && !first.get()) return bad(first, "Choose your primary state.");
       var empty = rows.filter(function (r) { return !r.combo.get(); })[0];
       if (empty) return bad(empty.combo, pro ? "Choose a state to add, or remove the empty box." : "Choose a state to add.");
-      var order = { kind: pro ? "professional" : "states", added: added().map(function (s) { return s.code; }) };
+      var order = { kind: kind, added: added().map(function (s) { return s.code; }) };
       if (pro) order.primary = first.get().code;
       var ref = /[?&]ref=([A-Za-z0-9_-]{2,40})(?:&|#|$)/.exec(location.search);
       if (ref) order.ref = ref[1].toUpperCase();

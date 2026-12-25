@@ -28,6 +28,14 @@
 <link rel="stylesheet" href="/assets/product-quiet.css?v=b982af1b82">
 <link rel="stylesheet" href="/assets/social.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OnTrial Notebook","url":"https://www.onsidesoftware.com/ontrial/","applicationCategory":"BusinessApplication","operatingSystem":"Adobe Acrobat Reader on macOS and Windows; PDF Viewer by Nutrient on iPad","description":"The ultimate digital trial notebook: your whole trial in one interactive document. Build it on your computer, then take it to court on an iPad or a laptop. Witnesses, exhibits, objections and closing. One-time purchase.","offers":{"@type":"Offer","price":"99.00","priceCurrency":"USD","url":"https://www.onsidesoftware.com/order/"},"publisher":{"@type":"Organization","name":"OnSide Software, Inc.","url":"https://www.onsidesoftware.com/"}}</script>
+<style>
+/* three editions side by side: the button sits under the words, at the foot of each card */
+.pp-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pp-cards.three .pp-card.s2 { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
+.pp-cards.three .pp-card.s2 > .btn { grid-column: 1; grid-row: 4; justify-self: start; align-self: end; margin-top: 16px; }
+.pp-cards.three .pp-card.s2 > .pp-inc { grid-row: 3; }
+@media (max-width: 960px) { .pp-cards.three { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body class="quiet-page">
 <header class="top">
@@ -150,7 +158,7 @@
       <h2 class="pp-h" id="h-price">Choose your edition</h2>
       <p class="pp-seal"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>One-time purchase.</strong> No subscription. One license per lawyer.</span></p>
     </div>
-    <div class="pp-cards">
+    <div class="pp-cards three">
       <article class="pp-card s2">
         <div class="pp-card-h"><p class="pp-card-n">Standard</p></div>
         <p class="pp-amt"><b>$99 <span>one time</span></b> The Federal Rules of Evidence and Civil Procedure, with a blank for your state&rsquo;s rule beside each.</p>
@@ -158,17 +166,23 @@
         <a class="btn pp-btn-c" href="https://buy.stripe.com/4gM28l04tcMc2FacIg00000">Buy Standard</a>
       </article>
       <article class="pp-card s2">
-        <div class="pp-card-h"><p class="pp-card-n">Professional</p><p class="pp-tag">Includes the Hearing Notebook</p></div>
-        <p class="pp-amt"><b>$179 <span>one time</span></b> Everything in Standard, with room for a bigger trial: 20 witnesses, 10 claims and 10 defenses, 10 trial days.</p>
-        <p class="pp-inc">Your state&rsquo;s rules filled in beside the federal rules. One state is included: Arizona, California, Colorado, Florida, Georgia, Illinois, Massachusetts, Nevada, New Jersey, Ohio, Pennsylvania, Texas, Utah or Washington.</p>
+        <div class="pp-card-h"><p class="pp-card-n">Professional</p></div>
+        <p class="pp-amt"><b>$179 <span>one time</span></b> Everything in Standard, with room for a bigger case: 10 claims and 10 defenses, 10 trial days, and 10 witnesses.</p>
+        <p class="pp-inc">Includes the Hearing Notebook, and your state&rsquo;s rules filled in beside the federal rules. One state is included: Arizona, California, Colorado, Florida, Georgia, Illinois, Massachusetts, Nevada, New Jersey, Ohio, Pennsylvania, Texas, Utah or Washington.</p>
         <a class="btn pp-btn-c" data-states="professional" href="https://buy.stripe.com/00waER8AZ6nO5Rm9w400001">Buy Professional</a>
+      </article>
+      <article class="pp-card s2">
+        <div class="pp-card-h"><p class="pp-card-n">Professional Plus</p></div>
+        <p class="pp-amt"><b>$199 <span>one time</span></b> Everything in Professional, with room for 20 witnesses.</p>
+        <p class="pp-inc">For a trial with more than 10 witnesses. Includes the Hearing Notebook and the rules of one state, the same as Professional.</p>
+        <a class="btn pp-btn-c" data-states="plus" href="https://buy.stripe.com/5kQbIV9F33bCa7C7nW0000b">Buy Professional Plus</a>
       </article>
     </div>
     <div class="pp-slim">
       <div><p style="margin:0"><b>Hearing Notebook &middot; $69</b><span>One-time purchase, sold on its own.</span></p><a class="btn pp-btn-c" href="https://buy.stripe.com/14A6oB18xaE493ybEc00003">Buy</a></div>
-      <div><p style="margin:0"><b>Additional state &middot; $29 each</b><span>One-time purchase, Professional only.</span></p><a class="btn pp-btn-c" data-states="states" href="https://buy.stripe.com/7sY8wJ4kJ13u5Rm6jS00002">Add a state</a></div>
+      <div><p style="margin:0"><b>Additional state &middot; $29 each</b><span>One-time purchase, for Professional and Professional Plus.</span></p><a class="btn pp-btn-c" data-states="states" href="https://buy.stripe.com/7sY8wJ4kJ13u5Rm6jS00002">Add a state</a></div>
     </div>
-    <p class="pp-edfine">After you order, we email your licensed copy, made out to the lawyer you name. On<span class="nm-c">Trial</span> runs in the free <a href="https://get.adobe.com/reader/">Adobe Acrobat Reader</a> on Mac or Windows and in the free <a href="https://apps.apple.com/us/app/pdf-viewer-by-nutrient/id1120099014">PDF Viewer by Nutrient</a> on the iPad; no paid app or upgrade is needed. The notebook works properly on the iPad only in PDF Viewer by Nutrient. One license per lawyer. All sales are final. Own Standard and want Professional? Upgrade at any time by paying the $80 difference: email <a href="mailto:support@onsidesoftware.com">support@onsidesoftware.com</a>. See the <a href="/terms/">Terms of Service</a>. On<span class="nm-c">Trial</span> is a reference and organizing tool, not legal advice; check every rule against current official sources.</p>
+    <p class="pp-edfine">After you order, we email your licensed copy, made out to the lawyer you name. On<span class="nm-c">Trial</span> runs in the free <a href="https://get.adobe.com/reader/">Adobe Acrobat Reader</a> on Mac or Windows and in the free <a href="https://apps.apple.com/us/app/pdf-viewer-by-nutrient/id1120099014">PDF Viewer by Nutrient</a> on the iPad; no paid app or upgrade is needed. The notebook works properly on the iPad only in PDF Viewer by Nutrient. One license per lawyer. All sales are final. Own Standard and want Professional? Upgrade at any time by paying the $80 difference. From Professional to Professional Plus is $20. Email <a href="mailto:support@onsidesoftware.com">support@onsidesoftware.com</a>. See the <a href="/terms/">Terms of Service</a>. On<span class="nm-c">Trial</span> is a reference and organizing tool, not legal advice; check every rule against current official sources.</p>
   </div>
 </section>
 
@@ -198,7 +212,7 @@
 <script src="/assets/help.js" defer></script>
 <script src="/assets/ref.js" defer></script>
 <link rel="stylesheet" href="/assets/state-picker.css?v=06d34cc055">
-<script src="/assets/state-picker.js?v=35ada5fb24" defer></script>
+<script src="/assets/state-picker.js?v=ad668a3948" defer></script>
 <script src="/assets/menu.js" defer></script>
 </body>
 </html>
